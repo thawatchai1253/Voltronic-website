@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="ค้นหาตัวแทนจำหน่าย VOLTRONIC THAILAND น้ำมันเครื่องสังเคราะห์แท้คุณภาพสูงจากประเทศเยอรมัน ใกล้บ้านคุณ">
+    <title>ค้นหาตัวแทนจำหน่าย - VOLTRONIC THAILAND</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
+    <!-- Leaflet & MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <!-- ไฟล์ CSS หลักของโปรเจกต์ -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="wrap bar">
+            <a class="logo" href="index.html">
+                <img src="img/Logo.PNG" alt="VOLTRONIC Schmierstoffe Deutschland">
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="เปิดเมนู">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="site-nav">
+                <a href="index.html">หน้าแรก</a>
+                <a href="products.html">สินค้า</a>
+                <a href="datasheet.html">เอกสารข้อมูลผลิตภัณฑ์</a>
+                <a class="active" href="dealers.html">ค้นหาตัวแทนจำหน่าย</a>
+                <a href="https://lin.ee/T39cwXg">สนใจเป็นตัวแทนจำหน่าย</a>
+                <a href="#contact">ติดต่อเรา</a>
+            </nav>
+            <a class="btn" href="tel:0915556549">โทร 091-555-6549</a>
+        </div>
+    </header>
+
+    <main class="dl-wrap">
+        <!-- แถบค้นหาและตัวกรองลอยด้านบน -->
+        <div class="dl-floating-bar">
+            <form class="dl-search-box" id="dl-search-form">
+                <input type="search" id="dl-search-input" placeholder="ค้นหาตามรหัสไปรษณีย์ สถานที่..." autocomplete="off">
+                <button type="submit" class="dl-search-btn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M20 20l-3.5-3.5"></path>
+                    </svg>
+                    <span>ค้นหา</span>
+                </button>
+            </form>
+
+            <div class="dl-filter-group">
+                <button type="button" class="dl-ctrl-btn" id="dl-filter-btn" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16M7 12h10M10 18h4"></path>
+                    </svg>
+                    <span>ตัวกรอง</span>
+                </button>
+
+                <button type="button" class="dl-ctrl-btn dl-brand-pill active" id="dl-reset-view">
+                    <span>ตัวแทนจำหน่าย VOLTRONIC</span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 21h18M4 21V10l5 3V10l5 3V7h6v14"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- กล่องตัวกรองแยกตามหมวด/พื้นที่จาก Google My Maps -->
+            <div class="dl-filter-dropdown" id="dl-filter-panel" hidden>
+                <div class="dl-filter-head">
+                    <strong>กรองตามพื้นที่ / หมวดหมู่</strong>
+                    <button type="button" id="dl-filter-clear" class="dl-clear-link">แสดงทั้งหมด</button>
+                </div>
+                <div class="dl-province-chips" id="dl-province-list"></div>
+            </div>
+        </div>
+
+        <!-- แผนที่หลัก -->
+        <div id="dealer-map" class="dl-map" aria-label="แผนที่ตัวแทนจำหน่าย VOLTRONIC"></div>
+
+        <!-- ปุ่มมุมขวาล่างสำหรับเปิดดูรายชื่อร้านค้าทั้งหมด -->
+        <button type="button" class="dl-fab" id="dl-list-toggle" aria-label="แสดงรายชื่อตัวแทนจำหน่าย">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l1.5-5h15L21 9M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M5 12v8h14v-8"></path>
+            </svg>
+            <span class="dl-fab-badge" id="dl-total-badge">0</span>
+        </button>
+
+        <!-- แผงรายชื่อร้านค้าด้านขวา -->
+        <aside class="dl-drawer" id="dl-drawer" aria-hidden="true">
+            <div class="dl-drawer-head">
+                <div>
+                    <h2>รายชื่อตัวแทนจำหน่าย</h2>
+                    <p id="dl-result-count">กำลังดึงข้อมูลจากแผนที่...</p>
+                </div>
+                <button type="button" class="dl-drawer-close" id="dl-drawer-close" aria-label="ปิด">&times;</button>
+            </div>
+            <div class="dl-drawer-list" id="dl-dealer-list"></div>
+        </aside>
+    </main>
+
+    <footer id="contact">
+        <div class="wrap">
+            <div class="fcols">
+                <div class="fcol">
+                    <h3>ข้อมูลทั่วไป</h3>
+                    <a href="#">ข่าว</a>
+                    <a href="#">บล็อก</a>
+                    <a href="sitemap.html">แผนผังเว็บไซต์</a>
+                </div>
+                <div class="fcol">
+                    <h3>ข้อมูลสมาชิก</h3>
+                    <a href="#">ประวัติการสั่งซื้อ</a>
+                    <a href="#">บัตรของขวัญ</a>
+                </div>
+                <div class="fcol">
+                    <h3>ติดต่อเรา</h3>
+                    <a href="tel:0915556549">โทร 091-555-6549</a>
+                    <a href="tel:0915551614">โทร 091-555-1614</a>
+                </div>
+                <div class="fcol">
+                    <h3>ติดตามผ่านสังคมออนไลน์</h3>
+                    <div class="soc">
+                        <a href="https://www.facebook.com/Voltronic.Thailand.Head.office/" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V13h2.8v8h3.2z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/voltronic_th/" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>
+                            </svg>
+                        </a>
+                        <a href="https://lin.ee/T39cwXg" aria-label="LINE">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M12 4C7.6 4 4 6.9 4 10.5c0 3.2 2.8 5.8 6.6 6.4.3.1.6.2.7.5.1.2 0 .7-.1.9l-.1.6c0 .2-.2.8.7.4s4.8-2.8 6.5-4.8c1.2-1.3 1.7-2.6 1.7-4C20 6.9 16.4 4 12 4z"/>
+                                <text class="cut" x="12" y="12.2" font-size="4.4" font-weight="700" text-anchor="middle">LINE</text>
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/channel/UC5ly-VYuWJIy4VnNWtTYlIQ" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M20.6 8.2c-.2-.9-.9-1.5-1.8-1.7C17.3 6.2 12 6.2 12 6.2s-5.3 0-6.8.3c-.9.2-1.6.8-1.8 1.7C3.1 9.6 3.1 12 3.1 12s0 2.4.3 3.8c.2.9.9 1.5 1.8 1.7 1.5.3 6.8.3 6.8.3s5.3 0 6.8-.3c.9-.2 1.6-.8 1.8-1.7.3-1.4.3-3.8.3-3.8s0-2.4-.3-3.8z"/>
+                                <path class="cut" d="M10.2 14.8V9.2l4.6 2.8z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="copy">บริษัท บลู พลัส ออยล์ แอนด์ มอเตอร์ จำกัด · VOLTRONIC THAILAND · สงวนลิขสิทธิ์</div>
+        </div>
+    </footer>
+
+    <!-- Leaflet & MarkerCluster JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <!-- ไฟล์สคริปต์ควบคุมระบบแผนที่และตัวกรอง -->
+    <script src="js/nav.js"></script>
+    <script src="js/dealers.js"></script>
+
+</body>
+</html>
