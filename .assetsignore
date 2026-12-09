@@ -1,0 +1,9 @@
+.wrangler/
+img/footage.mp4
+.cursor/
+.reanimate/
+*.log
+.env
+.env.*
+.dev.vars
+.dev.vars.*

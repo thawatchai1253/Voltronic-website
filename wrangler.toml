@@ -1,0 +1,8 @@
+name = "voltronic-thailand"
+compatibility_date = "2026-11-27"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "NEWS_DB"
+database_name = "voltronic-news"
+database_id = "ffb00176-31a1-4806-88f9-c688ed42674a"

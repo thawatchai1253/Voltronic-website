@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>VOLTRONIC THAILAND น้ำมันเครื่องสังเคราะห์แท้ คุณภาพสูงจากประเทศเยอรมัน</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=155">
+    <script src="/js/transition.js?v=1"></script>
+    <link rel="stylesheet" href="/css/news.css?v=5">
 </head>
 <body>
 
@@ -18,68 +20,32 @@
                 <span></span><span></span><span></span>
             </button>
             <nav id="site-nav">
-                <a href="index.html">หน้าแรก</a>
+                <a class="active" href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.4 3.8 10.1a1 1 0 0 0-.4.8V20a1.4 1.4 0 0 0 1.4 1.4h5.1V14.6h4.2v6.8h5.1A1.4 1.4 0 0 0 20.6 20v-9.1a1 1 0 0 0-.4-.8L12 3.4z"/></svg>หน้าหลัก</a>
                 <a href="products.html">สินค้า</a>
-                <a href="datasheet.html">เอกสารข้อมูลผลิตภัณฑ์</a>
-                <a href="dealers.html">ค้นหาตัวแทนจำหน่าย</a>
-                <a href="#dealer">สนใจเป็นตัวแทนจำหน่าย</a>
-                <a href="#contact">ติดต่อเรา</a>
+                <a href="datasheet.html">เอกสาร</a>
+                <a href="dealers.html">ตัวแทน</a>
+                <a class="nav-more" href="#dealer">สนใจเป็นตัวแทนจำหน่าย</a>
+                <a href="#contact">ติดต่อ</a>
             </nav>
-            <a class="btn" href="tel:0915556549">โทร 091-555-6549</a>
+            <a class="btn" href="tel:0617898966">โทร 061-789-8966</a>
         </div>
     </header>
 
     <section class="hero2">
         <div class="hero-video" aria-hidden="true">
-            <video autoplay muted loop playsinline preload="auto">
-                <source src="img/footage.mp4" type="video/mp4">
-            </video>
-        </div>
-        <div class="wrap hero2-grid">
-            <div class="hero2-copy">
-                <span class="eyebrow">VOLTRONIC THAILAND · MADE IN GERMANY</span>
-                <h1>
-                    น้ำมันเครื่องสังเคราะห์แท้<br>
-                    จากเยอรมัน เพื่อ<em>ทุกการขับขี่</em>
-                </h1>
-                <div class="cta">
-                    <a class="btn" href="products.html">ดูสินค้า</a>
-                    <a class="btn ghost" href="#dealer">สนใจเป็นตัวแทนจำหน่าย</a>
-                </div>
-            </div>
+            <video src="img/hero.mp4" muted loop playsinline preload="none" poster="img/banner2.jpg"></video>
         </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-            <div class="marquee-group">
-                <span >ENGINE OIL</span><i>/</i>
-                <span>GEAR OIL</span><i>/</i>
-                <span>ADDITIVES</span><i>/</i>
-                <span>GROUP 4 PAO</span><i>/</i>
-                <span>GROUP 5 ESTER</span><i>/</i>
-                <span>MADE IN GERMANY</span><i>/</i>
-                <span>SCHMIERSTOFFE DEUTSCHLAND</span><i>/</i>
-            </div>
-            <div class="marquee-group">
-                <span>ENGINE OIL</span><i>/</i>
-                <span>GEAR OIL</span><i>/</i>
-                <span>ADDITIVES</span><i>/</i>
-                <span>GROUP 4 PAO</span><i>/</i>
-                <span>GROUP 5 ESTER</span><i>/</i>
-                <span>MADE IN GERMANY</span><i>/</i>
-                <span>SCHMIERSTOFFE DEUTSCHLAND</span><i>/</i>
-            </div>
-        </div>
-    </div>
 
-    <section class="highlight">
+    <section class="highlight" id="news">
         <div class="wrap">
+            <div class="news-heading"><h2 class="highlight-title">ข่าวสาร</h2><a href="/news">ดูข่าวทั้งหมด →</a></div>
             <div class="banner">
                 <div class="slide-bgs">
-                    <div class="slide-bg active" style="background-image:url('img/banner2.jpg')"></div>
-                    <div class="slide-bg" style="background-image:url('img/banner.jpg')"></div>
-                    <div class="slide-bg" style="background-image:url('img/banner3.jpg')"></div>
+                    <div class="slide-bg active" style="background-image:url('img/news-1.jpg')"></div>
+                    <div class="slide-bg" style="background-image:url('img/news-2.jpg')"></div>
+                    <div class="slide-bg" style="background-image:url('img/news-3.jpg')"></div>
                 </div>
                 <div class="wrap">
                     <div class="slides">
@@ -139,10 +105,8 @@
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
-
                 <div class="dots">
                     <button class="dot active" type="button" aria-label="สไลด์ที่ 1"></button>
                     <button class="dot" type="button" aria-label="สไลด์ที่ 2"></button>
@@ -160,31 +124,39 @@
                     <h2>จุดเด่นของ VOLTRONIC</h2>
                 </div>
             </div>
-            <div class="why-grid">
-                <div class="why-card reveal">
-                    <span class="no">01</span>
-                    <h3>นำเข้าจากเยอรมัน</h3>
+            <div class="faq-list">
+                <details open>
+                    <summary>นำเข้าจากเยอรมัน</summary>
                     <p>ผลิตภัณฑ์ Made in Germany ภายใต้แบรนด์ Voltronic Schmierstoffe Deutschland</p>
-                </div>
-                <div class="why-card reveal" style="--d:1">
-                    <span class="no">02</span>
-                    <h3>กรุ๊ป 4 PAO</h3>
+                </details>
+                <details>
+                    <summary>กรุ๊ป 4 PAO</summary>
                     <p>น้ำมันพื้นฐานสังเคราะห์ Polyalphaolefin คงความหนืดได้ดีในทุกสภาพอุณหภูมิ</p>
-                </div>
-                <div class="why-card reveal" style="--d:2">
-                    <span class="no">03</span>
-                    <h3>กรุ๊ป 5 ESTER</h3>
+                </details>
+                <details>
+                    <summary>กรุ๊ป 5 ESTER</summary>
                     <p>เทคโนโลยี Ester ช่วยลดการสึกหรอและเพิ่มการปกป้องเครื่องยนต์</p>
-                </div>
-                <div class="why-card reveal" style="--d:3">
-                    <span class="no">04</span>
-                    <h3>ใช้ได้หลากหลาย</h3>
+                </details>
+                <details>
+                    <summary>ใช้ได้หลากหลาย</summary>
                     <p>เหมาะกับเครื่องยนต์เบนซิน ดีเซล และมอเตอร์ไซค์</p>
-                </div>
+                </details>
             </div>
         </div>
     </section>
 
+    <section class="featured">
+        <div class="wrap prod">
+            <div class="sec-head reveal">
+                <div>
+                    <span class="eyebrow">RECOMMENDED</span>
+                    <h2>สินค้าแนะนำ</h2>
+                </div>
+                <a class="btn" href="products.html">ดูสินค้าทั้งหมด</a>
+            </div>
+            <div class="pgrid" id="featured-grid"></div>
+        </div>
+    </section>
     <section class="social" id="social">
         <div class="wrap">
             <div class="sec-head reveal">
@@ -195,8 +167,66 @@
                 <a class="btn outline" href="https://www.instagram.com/voltronic_th/" target="_blank" rel="noopener">ดูทั้งหมดบน Instagram</a>
             </div>
 
-            <div class="juicer-feed" data-feed-id="voltronic_th"></div>
-            <script type="text/javascript" src="https://www.juicer.io/embed/voltronic_th/embed-code.js" async defer></script>
+            <div class="social-wall">
+                <a class="social-post" href="https://www.instagram.com/p/DfXUMHXo1Bi/" aria-label="เปิดโพสต์ FIRST TEST DAY KKC100">
+                    <img src="img/social/DfXUMHXo1Bi.jpg" alt="" width="1080" height="1433">
+                    <span class="social-copy">FIRST TEST DAY — KKC100 🏁 เก็บภาพบรรยากาศวันเทสต์แรกของ APEX MOTORSPORT มาฝากครับ 📸 วันนี้เราพา Honda Civic EG ลงวิ่งที่สนามแก่งกระจานเป็นครั้งแรก ก่อนลงแข่ง KKC100 Endurance 2026 วันแรกเราใช้เวลาให้คนขับได้ทำความรู้จักทั้งรถและสนามไปพร้อมกัน ตั้งแต่จังหวะเบรกก่อนเข้าโค้ง การวางไลน์ ไปจนถึงจังหวะเติมคันเร่งตอนออกโค้ง พอกลับเข้าพิต ทีมก็เอาความรู้สึกของคนขับมาเทียบกับข้อมูลจากการวิ่ง เพื่อดูว่ารอบต่อไปควรลองอะไร และมีจุดไหนที่ต้องปรับเซ็ตอัปเพิ่ม สำหรับการแข่ง Endurance เราอยากให้คนขับคุมจังหวะได้สม่ำเสมอตลอดช่วงที่อยู่หลังพวงมาลัย และมั่นใจว่ารถจะตอบสนองได้อย่างที่คาดไว้ ข้อมูลจากวันเทสต์นี้จะช่วยให้ทั้งคนขับและทีมช่างรู้ว่าต้องเตรียมอะไรต่อก่อนถึงวันแข่งครับ ขอบคุณ Voltronic Super Touring Turbo, BK Clutch, BC Racing Forged และ JScockpit ที่ร่วมสนับสนุนทีม รวมถึงทีมงานทุกคนที่ช่วยกันตั้งแต่เตรียมรถที่อู่จนถึงวันเทสต์ที่สนามครับ 🙏 ฝากเป็นกำลังใจให้ทีม APEX MOTORSPORT ด้วยครับ แล้วเจอกันวันแข่ง! 🏎️💨 📍 Kaeng Krachan Circuit #Voltronic #BKClutch #BKRacingClutch #BCRacingForged #JScockpit</span>
+                </a>
+                <a class="social-post is-video" href="https://www.instagram.com/p/DfKbH0ejq7_/" data-video="img/social/DfKbH0ejq7_.mp4" aria-label="เปิดวิดีโอพริตตี้เรากวนพี่ไหมเนี่ย">
+                    <img src="img/social/DfKbH0ejq7_.jpg" alt="" width="360" height="640">
+                    <span class="social-copy">พริตตี้เรากวนพี่ไหมเนี่ยยย #Voltronic #racing #changinternationalcircuit #racingcar #TSS2026 #thailandsuperseries</span>
+                </a>
+                <a class="social-post is-video" href="https://www.instagram.com/p/DfGrMf3jeHQ/" data-video="img/social/DfGrMf3jeHQ.mp4" aria-label="เปิดวิดีโอของดีนครสวรรค์มีอะไรบ้างคะพี่กอล์ฟ">
+                    <img src="img/social/DfGrMf3jeHQ.jpg" alt="" width="360" height="640">
+                    <span class="social-copy">ของดีนครสวรรค์มีอะไรบ้างคะพี่กอล์ฟ #VoltronicThailand #สงขลา #SongkhlaGrandPrix2026 #Ptmaxnitron #StreetCircuit</span>
+                </a>
+                <a class="social-post is-video" href="https://www.instagram.com/p/DfEGaPFE55U/" data-video="img/social/DfEGaPFE55U.mp4" aria-label="เปิดวิดีโอสงขลา">
+                    <img src="img/social/DfEGaPFE55U.jpg" alt="" width="360" height="640">
+                    <span class="social-copy">🤣💙🏁 #VoltronicThailand #สงขลา #SongkhlaGrandPrix2026 #Ptmaxnitron #StreetCircuit</span>
+                </a>
+                <a class="social-post" href="https://www.instagram.com/p/DfD_ewQCV7N/" aria-label="เปิดโพสต์ THAILAND SUPER SERIES 2026 รอบสุดท้าย">
+                    <img src="img/social/DfD_ewQCV7N.jpg" alt="" width="1080" height="1080">
+                    <span class="social-copy">🏁🔥 THAILAND SUPER SERIES 2026 | FINAL ROUND 🏎️💨 เดินทางสู่บทสรุปของฤดูกาล กับการแข่งขันความเร็วที่เข้มข้นที่สุดอีกครั้ง! ทุกโค้งคือความท้าทาย ทุกวินาทีมีความหมาย กับการลุ้นแชมป์ที่กำลังจะตัดสินบนสนามแข่ง 💪 Voltronic พร้อมสนับสนุนทุกความแรง และอยู่เคียงข้างวงการมอเตอร์สปอร์ตไทยในทุกสนาม! 📍 Chang International Circuit, Buriram 🗓️ 30 ตุลาคม – 1 พฤศจิกายน 2569 ส่งท้ายฤดูกาลให้สุด แล้วไปลุ้นชัยชนะพร้อมกัน!🏆🔥 #Voltronic #ThailandSuperSeries2026 #TSS2026 #changinternationalcircuit</span>
+                </a>
+                <a class="social-post is-video" href="https://www.instagram.com/p/DfBhmkvDBM7/" data-video="img/social/DfBhmkvDBM7.mp4" aria-label="เปิดวิดีโอขอ 3 คำให้สงขลาหน่อย">
+                    <img src="img/social/DfBhmkvDBM7.jpg" alt="" width="360" height="640">
+                    <span class="social-copy">ขอ3คำให้สงขลาหน่อย #VoltronicThailand #สงขลา #SongkhlaGrandPrix2026 #Ptmaxnitron #StreetCircuit</span>
+                </a>
+                <a class="social-post is-video" href="https://www.instagram.com/p/De-80dQAbV8/" data-video="img/social/De-80dQAbV8.mp4" aria-label="เปิดวิดีโอพริตตี้ใหม่แกะกล่องของเรา">
+                    <img src="img/social/De-80dQAbV8.jpg" alt="" width="360" height="640">
+                    <span class="social-copy">พริตตี้ใหม่แกะกล่องของเรา🥰😮 #VoltronicThailand #สงขลา #SongkhlaGrandPrix2026 #Ptmaxnitron #StreetCircuit</span>
+                </a>
+                <a class="social-post is-video" href="https://www.instagram.com/p/De8X-FCFIFr/" data-video="img/social/De8X-FCFIFr.mp4" aria-label="เปิดวิดีโอทำไมเดี๋ยวนี้ไม่มายืนโวลโทรนิคเลย">
+                    <img src="img/social/De8X-FCFIFr.jpg" alt="" width="360" height="640">
+                    <span class="social-copy">ทำไมเดียวนี้ไม่มายืนโวลโทรนิคเลย?? #VoltronicThailand #สงขลา #SongkhlaGrandPrix2026 #Ptmaxnitron #StreetCircuit</span>
+                </a>
+                <a class="social-post is-video" href="https://www.instagram.com/p/De5zPZmDQgQ/" data-video="img/social/De5zPZmDQgQ.mp4" aria-label="เปิดวิดีโอพี่ยูแปดริ้วของเราพร้อมแค่ไหน">
+                    <img src="img/social/De5zPZmDQgQ.jpg" alt="" width="360" height="640">
+                    <span class="social-copy">พี่ยูแปดริ้วของเราพร้อมแค่ไหน💪🔥 #VoltronicThailand #สงขลา #SongkhlaGrandPrix2026 #Ptmaxnitron #StreetCircuit</span>
+                </a>
+                <a class="social-post" href="https://www.instagram.com/p/DGOB_XbPDe1/" aria-label="เปิดโพสต์บน Instagram">
+                    <img src="img/social/DGOB_XbPDe1.jpg" alt="" width="1080" height="1080">
+                </a>
+                <a class="social-post" href="https://www.instagram.com/p/DGOB6lTPxHp/" aria-label="เปิดโพสต์บน Instagram">
+                    <img src="img/social/DGOB6lTPxHp.jpg" alt="" width="1080" height="1080">
+                </a>
+            </div>
+            <dialog class="social-card" id="social-card">
+                <button class="social-card-close" type="button" aria-label="ปิด">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+                <div class="social-card-box">
+                    <div class="social-card-media">
+                        <img class="social-card-photo" alt="">
+                        <video class="social-card-video" controls playsinline webkit-playsinline preload="metadata" hidden></video>
+                    </div>
+                    <div class="social-card-body">
+                        <p class="social-card-account">@voltronic_th</p>
+                        <p class="social-card-text" hidden></p>
+                        <a class="btn social-card-link" href="https://www.instagram.com/voltronic_th/" target="_blank" rel="noopener">ดูโพสต์นี้บน Instagram</a>
+                    </div>
+                </div>
+            </dialog>
         </div>
     </section>
 
@@ -206,7 +236,7 @@
         </div>
         <div class="cat-list">
         <a class="cat-band" href="products.html#engine-oil">
-            <div class="cat-bg" style="background-image:url('img/product1.png')"></div>
+            <div class="cat-bg" style="--pos:right center;background-image:url('img/cat-engine.jpg?v=6')"></div>
             <div class="wrap">
                 <div class="cat-text">
                     <h3>น้ำมันเครื่อง</h3>
@@ -216,7 +246,7 @@
         </a>
 
         <a class="cat-band right" href="products.html#gear-oil">
-            <div class="cat-bg" style="background-image:url('img/product2.png')"></div>
+            <div class="cat-bg" style="--pos:left center;background-image:url('img/cat-gear.jpg?v=5')"></div>
             <div class="wrap">
                 <div class="cat-text">
                     <h3>น้ำมันเกียร์</h3>
@@ -226,7 +256,7 @@
         </a>
 
         <a class="cat-band" href="products.html#additives">
-            <div class="cat-bg" style="background-image:url('img/product3.png')"></div>
+            <div class="cat-bg" style="--pos:right center;background-image:url('img/cat-additive.jpg?v=5')"></div>
             <div class="wrap">
                 <div class="cat-text">
                     <h3>สารเติมแต่งเพิ่มประสิทธิภาพ</h3>
@@ -235,12 +265,32 @@
             </div>
         </a>
 
+        <a class="cat-band right" href="products.html#coolant">
+            <div class="cat-bg" style="--pos:left center;background-image:url('img/cat-coolant.jpg?v=4')"></div>
+            <div class="wrap">
+                <div class="cat-text">
+                    <h3>น้ำยาหล่อเย็น</h3>
+                    <span class="cat-btn">ดูสินค้าเพิ่มเติม <span aria-hidden="true">&rarr;</span></span>
+                </div>
+            </div>
+        </a>
+
+        <a class="cat-band" href="products.html#brake-fluid">
+            <div class="cat-bg" style="--pos:right center;background-image:url('img/cat-brake.jpg?v=5')"></div>
+            <div class="wrap">
+                <div class="cat-text">
+                    <h3>น้ำมันเบรค</h3>
+                    <span class="cat-btn">ดูสินค้าเพิ่มเติม <span aria-hidden="true">&rarr;</span></span>
+                </div>
+            </div>
+        </a>
+
         <a class="cat-band right" href="products.html#others">
-            <div class="cat-bg" style="background-image:url('img/product4.png')"></div>
+            <div class="cat-bg" style="--pos:left center;background-image:url('img/cat-other.jpg?v=4')"></div>
             <div class="wrap">
                 <div class="cat-text">
                     <h3>อื่นๆ</h3>
-                    <span class="cat-btn">ดูสินค้าเพิ่มเติม<span aria-hidden="true">&rarr;</span></span>
+                    <span class="cat-btn">ดูสินค้าเพิ่มเติม <span aria-hidden="true">&rarr;</span></span>
                 </div>
             </div>
         </a>
@@ -248,18 +298,7 @@
     </section>
 
 
-    <section class="featured">
-        <div class="wrap prod">
-            <div class="sec-head reveal">
-                <div>
-                    <span class="eyebrow">NEW PRODUCTS</span>
-                    <h2>สินค้าใหม่</h2>
-                </div>
-                <a class="btn" href="products.html">ดูสินค้าทั้งหมด</a>
-            </div>
-            <div class="pgrid" id="featured-grid"></div>
-        </div>
-    </section>
+
 
     <section class="faq">
         <div class="wrap">
@@ -305,60 +344,44 @@
 
     <footer id="contact">
         <div class="wrap">
-            <div class="fcols">
-                <div class="fcol">
+            <div class="site-foot">
+                <div class="foot-brand">
+                    <a class="foot-logo" href="index.html">
+                        <img src="img/Logo.PNG" alt="VOLTRONIC Schmierstoffe Deutschland">
+                    </a>
+                </div>
+                <nav class="foot-col" aria-label="ข้อมูลทั่วไป">
                     <h3>ข้อมูลทั่วไป</h3>
-                    <a href="#">ข่าว</a>
-                    <a href="#">บล็อก</a>
-                    <a href="sitemap.html">แผนผังเว็บไซต์</a>
-                </div>
-                <div class="fcol">
-                    <h3>ข้อมูลสมาชิก</h3>
-                    <a href="#">ประวัติการสั่งซื้อ</a>
-                    <a href="#">บัตรของขวัญ</a>
-                </div>
-                <div class="fcol">
-                    <h3>ติดต่อเรา</h3>
-                    <a href="tel:0915556549">โทร 091-555-6549</a>
-                    <a href="tel:0915551614">โทร 091-555-1614</a>
-                </div>
-                <div class="fcol">
+                    <a href="/news">ข่าวสาร</a>
+                </nav>
+                <section class="foot-col">
+                    <h3>ลูกค้าสัมพันธ์</h3>
+                    <a href="tel:0617898966">061-789-8966</a>
+                    <a href="tel:0915551614">091-555-1614</a>
+                    <a href="https://lin.ee/T39cwXg" target="_blank" rel="noopener">LINE</a>
+                </section>
+                <section class="foot-col">
                     <h3>ติดตามผ่านสังคมออนไลน์</h3>
-                    <div class="soc">
-                        <a href="https://www.facebook.com/Voltronic.Thailand.Head.office/" aria-label="Facebook">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V13h2.8v8h3.2z"/>
-                            </svg>
-                        </a>
-                        <a href="https://www.instagram.com/voltronic_th/" aria-label="Instagram">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
-                                <circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/>
-                                <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>
-                            </svg>
-                        </a>
-                        <a href="https://lin.ee/T39cwXg" aria-label="LINE">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path fill="currentColor" d="M12 4C7.6 4 4 6.9 4 10.5c0 3.2 2.8 5.8 6.6 6.4.3.1.6.2.7.5.1.2 0 .7-.1.9l-.1.6c0 .2-.2.8.7.4s4.8-2.8 6.5-4.8c1.2-1.3 1.7-2.6 1.7-4C20 6.9 16.4 4 12 4z"/>
-                                <text class="cut" x="12" y="12.2" font-size="4.4" font-weight="700" text-anchor="middle">LINE</text>
-                            </svg>
-                        </a>
-                        <a href="https://www.youtube.com/channel/UC5ly-VYuWJIy4VnNWtTYlIQ" aria-label="YouTube">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path fill="currentColor" d="M20.6 8.2c-.2-.9-.9-1.5-1.8-1.7C17.3 6.2 12 6.2 12 6.2s-5.3 0-6.8.3c-.9.2-1.6.8-1.8 1.7C3.1 9.6 3.1 12 3.1 12s0 2.4.3 3.8c.2.9.9 1.5 1.8 1.7 1.5.3 6.8.3 6.8.3s5.3 0 6.8-.3c.9-.2 1.6-.8 1.8-1.7.3-1.4.3-3.8.3-3.8s0-2.4-.3-3.8z"/>
-                                <path class="cut" d="M10.2 14.8V9.2l4.6 2.8z"/>
-                            </svg>
-                        </a>
+                    <div class="foot-social">
+                        <a href="https://www.facebook.com/Voltronic.Thailand.Head.office" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 8.2H17V5h-2.8C11.5 5 9.4 7.1 9.4 9.8V12H7v3h2.4v6h3.2v-6h2.6l.6-3h-3.2V9.8c0-.9.7-1.6 1.6-1.6z"/></svg></a>
+                        <a href="https://www.instagram.com/voltronic_th/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.6h8A4.4 4.4 0 0 1 20.4 8v8a4.4 4.4 0 0 1-4.4 4.4H8A4.4 4.4 0 0 1 3.6 16V8A4.4 4.4 0 0 1 8 3.6zm8 1.7H8A2.7 2.7 0 0 0 5.3 8v8A2.7 2.7 0 0 0 8 18.7h8A2.7 2.7 0 0 0 18.7 16V8A2.7 2.7 0 0 0 16 5.3zM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 1.6a2.2 2.2 0 1 0 2.2 2.2A2.2 2.2 0 0 0 12 9.8zm4.4-2.5a.95.95 0 1 1-.95.95.95.95 0 0 1 .95-.95z"/></svg></a>
+                        <a href="https://www.youtube.com/@voltronicthailand2752" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.75 15.57V8.43L15.84 12z"/></svg></a>
+                        <a href="https://lin.ee/T39cwXg" target="_blank" rel="noopener" aria-label="LINE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a>
                     </div>
-                </div>
+                </section>
             </div>
-            <div class="copy">บริษัท บลู พลัส ออยล์ แอนด์ มอเตอร์ จำกัด · VOLTRONIC THAILAND ·</div>
+            <div class="foot-bar">
+                <p>© 2026 บริษัท บลู พลัส ออยล์ แอนด์ มอเตอร์ จำกัด</p>
+                <p>VOLTRONIC® Schmierstoffe Deutschland</p>
+            </div>
         </div>
     </footer>
 
-    <script src="js/nav.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/products.js"></script>
-    <script src="js/home.js"></script>
+    <script src="js/nav.js?v=7"></script>
+    <script src="js/main.js?v=2"></script>
+    <script type="module" src="/js/news.js?v=3"></script>
+    <script src="js/products.js?v=24"></script>
+    <script type="module" src="js/cans.js?v=29"></script>
+    <script src="js/home.js?v=19"></script>
 </body>
 </html>

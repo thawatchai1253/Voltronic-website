@@ -1,7 +1,4 @@
 const banner = document.querySelector(".banner");
-const slides = banner.querySelectorAll(".slide");
-const dots = banner.querySelectorAll(".dot");
-const slideBgs = banner.querySelectorAll(".slide-bg");
 const VIDEO_ID = "S8by2dvYg-Y";
 
 // เวลาที่แต่ละสไลด์แสดง (มิลลิวินาที) 6000 = 6 วินาที
@@ -15,6 +12,11 @@ let timer = null;
 banner.style.setProperty("--slide-time", SLIDE_TIME + "ms");
 
 function showSlide(index){
+    clearTimeout(timer);
+    const slides = banner.querySelectorAll(".slide");
+    const dots = banner.querySelectorAll(".dot");
+    const slideBgs = banner.querySelectorAll(".slide-bg");
+    if (!slides.length) return;
     current = (index + slides.length) % slides.length;
 
     slides.forEach(function(slide, i){
@@ -36,18 +38,19 @@ function showSlide(index){
 
     clearTimeout(timer);
 
-    if(!reduceMotion){
+    if(!reduceMotion && slides.length > 1){
         timer = setTimeout(function(){
             showSlide(current + 1);
         }, SLIDE_TIME);
     }
 }
 
-dots.forEach(function(dot, i){
-    dot.addEventListener("click", function(){
-        showSlide(i);
-    });
+banner.addEventListener("click", event => {
+    const dots = Array.from(banner.querySelectorAll(".dot"));
+    const index = dots.indexOf(event.target.closest(".dot"));
+    if (index >= 0) showSlide(index);
 });
+banner.addEventListener("newschange", () => showSlide(0));
 
 showSlide(0);
 

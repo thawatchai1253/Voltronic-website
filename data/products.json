@@ -7,18 +7,6 @@
       "sitemapColumn": "left"
     },
     {
-      "id": "gear-oil",
-      "title": "น้ำมันเกียร์",
-      "description": "น้ำมันเกียร์สังเคราะห์แท้ สำหรับเกียร์อัตโนมัติ CVT, DSG และเกียร์ธรรมดา",
-      "sitemapColumn": "right"
-    },
-    {
-      "id": "additives",
-      "title": "สารเติมแต่งเพิ่มประสิทธิภาพ",
-      "description": "สารเติมแต่งปกป้องเครื่องยนต์ ล้างเครื่อง และทำความสะอาดระบบเชื้อเพลิง",
-      "sitemapColumn": "left"
-    },
-    {
       "id": "street-series",
       "title": "Voltronic Street Series",
       "description": "น้ำมันเครื่องสังเคราะห์แท้ สำหรับเครื่องยนต์เบนซิน ในซีรีส์ Street Series",
@@ -31,8 +19,20 @@
       "sitemapColumn": "left"
     },
     {
+      "id": "gear-oil",
+      "title": "น้ำมันเกียร์",
+      "description": "น้ำมันเกียร์สังเคราะห์แท้ สำหรับเกียร์อัตโนมัติ CVT, DSG และเกียร์ธรรมดา",
+      "sitemapColumn": "right"
+    },
+    {
+      "id": "additives",
+      "title": "สารเติมแต่งเพิ่มประสิทธิภาพ",
+      "description": "สารเติมแต่งปกป้องเครื่องยนต์ ล้างเครื่อง และทำความสะอาดระบบเชื้อเพลิง",
+      "sitemapColumn": "left"
+    },
+    {
       "id": "coolant",
-      "title": "น้ำมันหล่อเย็น",
+      "title": "น้ำยาหล่อเย็น",
       "description": "น้ำยาหล่อเย็นอายุการใช้งานยาวนาน ป้องกันการกัดกร่อนและการเกิดตะกรัน",
       "sitemapColumn": "right"
     },
@@ -52,6 +52,7 @@
   "products": [
     {
       "id": "c-red",
+      "storeUrl": "https://shop.line.me/@dfm2850e/product/1005998116",
       "code": "C+RED",
       "category": "engine-oil",
       "name": "VOLTRONIC Super Granturismo C+",
@@ -70,12 +71,18 @@
       "size": "น้ำหนัก: 1 KG ความยาว: 15 CM ความกว้าง: 10 CM ความสูง: 15 CM",
       "price": 1250,
       "unit": "1 ลิตร",
-      "soldOut": true,
       "sitemapTitle": "VOLTRONIC Super Granturismo C+",
-      "sitemapOrder": 1
+      "sitemapOrder": 1,
+      "image": "c-red.jpg",
+      "images": [
+        "c-red.jpg",
+        "c-red-2.jpg",
+        "c-red-3.jpg"
+      ]
     },
     {
       "id": "c-black",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1005998107",
       "code": "C+Black",
       "category": "engine-oil",
       "name": "VOLTRONIC Granturismo C+ Black",
@@ -91,12 +98,17 @@
         "เครื่องยนต์ทำงานได้อย่างเต็มประสิทธิภาพ",
         "(เหมาะสำหรับรถยนต์ เครื่องยนต์ 2000 cc ขึ้นไป )"
       ],
-      "usage": "ก่อนใช้ให้คว่ำกระป๋องไว้เป็นเวลา 30นาที เพื่อให้สาร Boron – Ceramic ที่ตกตะกอนได้ผสมกับน้ำมันเครื่องเพื่อประสิทธิภาพสูงสุด",
       "size": "น้ำหนัก: 1 KG ความยาว: 15 CM ความกว้าง: 10 CM ความสูง: 15 CM",
       "price": 950,
       "unit": "1 ลิตร",
       "sitemapTitle": "VOLTRONIC Granturismo C+ Black",
-      "sitemapOrder": 2
+      "sitemapOrder": 2,
+      "image": "c-black.jpg",
+      "images": [
+        "c-black.jpg",
+        "c-black-2.jpg",
+        "c-black-3.jpg"
+      ]
     },
     {
       "id": "c-blue",
@@ -115,12 +127,17 @@
         "เครื่องยนต์ทำงานได้อย่างเต็มประสิทธิภาพ",
         "(เหมาะสำหรับรถยนต์เครื่องรุ่นใหม่ และ เครื่องยต์ขนาดเล็ก ECO CAR )"
       ],
-      "usage": "ก่อนใช้ให้คว่ำกระป๋องไว้เป็นเวลา 30นาที เพื่อให้สาร Boron – Ceramic ที่ตกตะกอนได้ผสมกับน้ำมันเครื่องเพื่อประสิทธิภาพสูงสุด",
       "size": "น้ำหนัก: 1 KG ความยาว: 15 CM ความกว้าง: 10 CM ความสูง: 15 CM",
       "price": 900,
       "unit": "1 ลิตร",
       "sitemapTitle": "VOLTRONIC Granturismo C+ Blue",
-      "sitemapOrder": 3
+      "sitemapOrder": 3,
+      "image": "c-blue.jpg",
+      "images": [
+        "c-blue.jpg",
+        "c-blue-2.jpg",
+        "c-blue-3.jpg"
+      ]
     },
     {
       "id": "touring-turbo",
@@ -137,13 +154,20 @@
         "สำหรับรถยนต์ที่ต้องใช้ความเร็วสูง ช่วยให้เครื่องยนต์เบา ขับขี่สบาย",
         "เครื่องยนต์ทำงานได้อย่างเต็มประสิทธิภาพ"
       ],
+      "size": "น้ำหนัก: 1 KG ความยาว: 15 CM ความกว้าง: 10 CM ความสูง: 15 CM",
       "price": 850,
       "unit": "1 ลิตร",
       "sitemapTitle": "VOLTRONIC Touring Turbo",
-      "sitemapOrder": 5
+      "sitemapOrder": 5,
+      "image": "touring-turbo.jpg",
+      "images": [
+        "touring-turbo.jpg",
+        "touring-turbo-2.jpg"
+      ]
     },
     {
       "id": "5w30",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1005811814",
       "code": "5w30 1L",
       "category": "engine-oil",
       "name": "VOLTRONIC 5w30",
@@ -162,10 +186,17 @@
       "price": 590,
       "unit": "1 ลิตร",
       "sitemapTitle": "VOLTRONIC 5w30",
-      "sitemapOrder": 6
+      "sitemapOrder": 6,
+      "image": "5w30.jpg",
+      "images": [
+        "5w30.jpg",
+        "5w30-2.jpg",
+        "5w30-3.jpg"
+      ]
     },
     {
       "id": "5w40",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1005996278",
       "code": "5w40 1L",
       "category": "engine-oil",
       "name": "VOLTRONIC 5w40",
@@ -184,10 +215,16 @@
       "price": 590,
       "unit": "1 ลิตร",
       "sitemapTitle": "VOLTRONIC 5w40",
-      "sitemapOrder": 7
+      "sitemapOrder": 7,
+      "image": "5w40.jpg",
+      "images": [
+        "5w40.jpg",
+        "5w40-2.jpg"
+      ]
     },
     {
       "id": "0w20",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1005996235",
       "code": "0w20 1L",
       "category": "engine-oil",
       "name": "VOLTRONIC 0w20",
@@ -206,10 +243,17 @@
       "price": 590,
       "unit": "1 ลิตร",
       "sitemapTitle": "VOLTRONIC 0w20",
-      "sitemapOrder": 8
+      "sitemapOrder": 8,
+      "image": "0w20.jpg",
+      "images": [
+        "0w20.jpg",
+        "0w20-2.jpg",
+        "0w20-3.jpg"
+      ]
     },
     {
       "id": "0w20-4l",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1008481454",
       "code": "0w20 4L",
       "category": "engine-oil",
       "name": "VOLTRONIC 0w20 (4 ลิตร)",
@@ -227,11 +271,17 @@
         "สำหรับเครื่องยนต์ผ่านมาตราฐาน EURO4 หรือ EURO6 ที่มี DPF และSCR",
         "ใช้ได้ทั้งเครื่องยนต์ที่มีเทอร์โบ และไม่มีเทอร์โบ"
       ],
-      "image": "0w20.png",
-      "sitemapOrder": 9
+      "sitemapOrder": 9,
+      "image": "0w20-4l.jpg",
+      "images": [
+        "0w20-4l.jpg",
+        "0w20-4l-2.jpg",
+        "0w20-4l-3.jpg"
+      ]
     },
     {
       "id": "5w30-4l",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1006518326",
       "code": "5w30 4L",
       "category": "engine-oil",
       "name": "VOLTRONIC 5w30 (4 ลิตร)",
@@ -249,11 +299,17 @@
         "สำหรับเครื่องยนต์ผ่านมาตราฐาน EURO4 หรือ EURO6 ที่มี DPF และSCR",
         "ใช้ได้ทั้งเครื่องยนต์ที่มีเทอร์โบ และไม่มีเทอร์โบ"
       ],
-      "image": "5w30.png",
-      "sitemapOrder": 10
+      "sitemapOrder": 10,
+      "image": "5w30-4l.jpg",
+      "images": [
+        "5w30-4l.jpg",
+        "5w30-4l-2.jpg",
+        "5w30-4l-3.jpg"
+      ]
     },
     {
       "id": "5w40-4l",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1006518467",
       "code": "5w40 4L",
       "category": "engine-oil",
       "name": "VOLTRONIC 5w40 (4 ลิตร)",
@@ -271,11 +327,17 @@
         "สำหรับเครื่องยนต์ผ่านมาตราฐาน EURO4 หรือ EURO6 ที่มี DPF และSCR",
         "ใช้ได้ทั้งเครื่องยนต์ที่มีเทอร์โบ และไม่มีเทอร์โบ"
       ],
-      "image": "5w40.png",
-      "sitemapOrder": 11
+      "sitemapOrder": 11,
+      "image": "5w40-4l.jpg",
+      "images": [
+        "5w40-4l.jpg",
+        "5w40-4l-2.jpg",
+        "5w40-4l-3.jpg"
+      ]
     },
     {
       "id": "touring-turbo-4l",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1008481468",
       "code": "Turbo 4L",
       "category": "engine-oil",
       "name": "VOLTRONIC Touring Turbo (4 ลิตร)",
@@ -292,11 +354,11 @@
         "สำหรับรถยนต์ที่ต้องใช้ความเร็วสูง ช่วยให้เครื่องยนต์เบา ขับขี่สบาย",
         "เครื่องยนต์ทำงานได้อย่างเต็มประสิทธิภาพ"
       ],
-      "image": "touring-turbo.png",
       "sitemapOrder": 12
     },
     {
       "id": "c-blue-4l",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1008481484",
       "code": "C+Blue 4L",
       "category": "engine-oil",
       "name": "VOLTRONIC Granturismo C+ Blue (4 ลิตร)",
@@ -315,12 +377,17 @@
         "เครื่องยนต์ทำงานได้อย่างเต็มประสิทธิภาพ",
         "(เหมาะสำหรับรถยนต์เครื่องรุ่นใหม่ และ เครื่องยต์ขนาดเล็ก ECO CAR )"
       ],
-      "usage": "ก่อนใช้ให้คว่ำกระป๋องไว้เป็นเวลา 30นาที เพื่อให้สาร Boron – Ceramic ที่ตกตะกอนได้ผสมกับน้ำมันเครื่องเพื่อประสิทธิภาพสูงสุด",
-      "image": "c-plus-blue.png",
-      "sitemapOrder": 13
+      "sitemapOrder": 13,
+      "image": "c-blue-4l.jpg",
+      "images": [
+        "c-blue-4l.jpg",
+        "c-blue-4l-2.jpg",
+        "c-blue-4l-3.jpg"
+      ]
     },
     {
       "id": "c-black-4l",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1008481515",
       "code": "C+Black 4L",
       "category": "engine-oil",
       "name": "VOLTRONIC Granturismo C+ Black (4 ลิตร)",
@@ -339,69 +406,112 @@
         "เครื่องยนต์ทำงานได้อย่างเต็มประสิทธิภาพ",
         "(เหมาะสำหรับรถยนต์ เครื่องยนต์ 2000 cc ขึ้นไป )"
       ],
-      "usage": "ก่อนใช้ให้คว่ำกระป๋องไว้เป็นเวลา 30นาที เพื่อให้สาร Boron – Ceramic ที่ตกตะกอนได้ผสมกับน้ำมันเครื่องเพื่อประสิทธิภาพสูงสุด",
-      "image": "c-plus.png",
-      "sitemapOrder": 14
+      "sitemapOrder": 14,
+      "image": "c-black-4l.jpg",
+      "images": [
+        "c-black-4l.jpg",
+        "c-black-4l-2.jpg",
+        "c-black-4l-3.jpg"
+      ]
     },
     {
       "id": "cvt-3",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1005998201",
       "code": "CVT-3",
       "category": "gear-oil",
       "name": "Voltronic ATF CVT-3",
       "description": "น้ำมันเกียร์ Voltronic ATF CVT-3 น้ำมันเกียร์สังเคราะห์แท้ สำหรับเกียร์อัตโนมัติ CVT ขนาด 1 ลิตร",
       "features": [
-        "ระยะการใช้งานยาวนานขึ้น",
-        "ช่วยให้ประหยัดน้ำมันขึ้น",
-        "ช่วยให้การเปลี่ยนเกียร์ทำได้ราบลื่นขึ้น"
+        "น้ำมันเกียร์อัตโนมัติสำหรับเกียร์ CVT ทั้งแบบสายพานและแบบโซ่",
+        "ใช้ได้ทั้งเกียร์ CVT รุ่นใหม่และรุ่นก่อนหน้า",
+        "อายุการใช้งานยาวนาน",
+        "เปลี่ยนเกียร์ได้นุ่มนวล และให้ความนุ่มสบายในการขับขี่",
+        "ช่วยให้ประหยัดน้ำมัน",
+        "รองรับข้อกำหนดของผู้ผลิต เช่น Honda HMMF, Nissan NS-2, Toyota TC, Mitsubishi CVTF-J1 และ Subaru Lineartronic"
       ],
       "size": "น้ำหนัก: 1 KG ความยาว: 12 CM ความกว้าง: 6 CM ความสูง: 24 CM",
       "price": 1300,
       "unit": "1 ลิตร",
       "sitemapTitle": "Voltronic ATF CVT-3",
-      "sitemapOrder": 1
+      "sitemapOrder": 1,
+      "image": "cvt-3.jpg",
+      "images": [
+        "cvt-3.jpg",
+        "cvt-3-2.jpg",
+        "cvt-3-3.jpg"
+      ]
     },
     {
       "id": "dsg",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1005998161",
       "code": "DSG",
       "category": "gear-oil",
       "name": "Voltronic ATF DSG + DCG",
       "description": "น้ำมันเกียร์ Voltronic ATF DSG + DCG สำหรับเกียร์อัตโนมัติแบบ คลัชคู่ ขนาด 1 ลิตร",
       "features": [
-        "ประหยัดน้ำมัน",
-        "ระบบเกียร์อัตโนมัติทำงานเต็มประสิทธิภาพ",
-        "ช่วยให้การเปลี่ยนเกียร์ทำได้อย่างราบรื่น และกระจายแรงบิดได้อย่างเหมาะสม"
+        "น้ำมันเกียร์สำหรับเกียร์คลัตช์คู่เปียก DSG และ DCG",
+        "ส่งแรงบิดได้สูง โดยไม่ลื่นไถล",
+        "เปลี่ยนเกียร์ได้กระชับ แต่ยังคงความนุ่มสบาย",
+        "ปกป้องการสึกหรอได้ทั้งในอุณหภูมิต่ำและอุณหภูมิสูง",
+        "ช่วยให้ประหยัดน้ำมัน",
+        "ใช้ได้กับเกียร์คลัตช์คู่รุ่นปัจจุบันและรุ่นก่อนหน้า",
+        "รองรับข้อกำหนดของผู้ผลิต เช่น VW G 052 182, BMW DCTF-1 และ MB 236.21"
       ],
       "size": "น้ำหนัก: 1 KG ความยาว: 12 CM ความกว้าง: 6 CM ความสูง: 24 CM",
       "price": 1200,
       "unit": "1 ลิตร",
       "sitemapTitle": "Voltronic ATF DSG + DCG",
-      "sitemapOrder": 4
+      "sitemapOrder": 4,
+      "image": "dsg.jpg",
+      "images": [
+        "dsg.jpg",
+        "dsg-2.jpg",
+        "dsg-3.jpg"
+      ]
     },
     {
       "id": "75w90",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1006517782",
       "code": "75w90",
       "category": "gear-oil",
       "name": "Voltronic 75w90",
       "description": "น้ำมันเกียร์ Voltronic 75w90 สำหรับเกียร์ ธรรมดา ขนาด 1 ลิตร",
       "features": [
-        "Voltronic 75w90 เป็นน้ำมันเกียร์สังเคราะห์ 100% สำหรับเกียร์ธรรมดา อุปกรณ์ถ่ายกำลังไปยังล้อหน้า (transfer case) และชุดเพลาส่งกำลัง (transaxle) ทั้งที่มีและไม่มีเฟืองท้ายลิมิเต็ดสลิป (Limited Slip Differentia)",
-        "ป้องกันการสึกหรอได้อย่างดีเยี่ยม",
+        "น้ำมันเกียร์สังเคราะห์ 100% เกรด 75W-90 สำหรับเกียร์ธรรมดา",
+        "ใช้ได้กับชุดถ่ายกำลัง (transfer case) และชุดเพลาส่งกำลัง (transaxle)",
+        "ใช้ได้ทั้งชุดเฟืองท้ายที่มีและไม่มีลิมิเต็ดสลิป (Limited Slip Differential)",
+        "ป้องกันการสึกหรอได้ดี",
         "ป้องกันการกัดกร่อน",
-        "ประหยัดเชื่อเพลิง",
-        "ช่วยให้เปลี่ยนเกียร์ได้ราบรื่น"
+        "ช่วยให้เปลี่ยนเกียร์ได้ราบรื่น",
+        "ช่วยประหยัดเชื้อเพลิง"
       ],
       "size": "น้ำหนัก: 1 KG ความยาว: 12 CM ความกว้าง: 6 CM ความสูง: 24 CM",
       "price": 1200,
       "unit": "1 ลิตร",
       "sitemapTitle": "Voltronic 75w90",
-      "sitemapOrder": 5
+      "sitemapOrder": 5,
+      "image": "75w90.jpg",
+      "images": [
+        "75w90.jpg",
+        "75w90-2.jpg"
+      ]
     },
     {
       "id": "9k-ulv-lv",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1008481551",
       "code": "9K ULV-LV",
       "category": "gear-oil",
       "name": "Voltronic ATF 9K ULV-LV",
       "description": "น้ำมันเกียร์ Voltronic ATF 9K ULV-LV น้ำมันเกียร์อัตโนมัติ (Automatic Transmission Fluid) ขนาด 4 ลิตร",
+      "features": [
+        "น้ำมันเกียร์อัตโนมัติความหนืดต่ำพิเศษ (ULV) และความหนืดต่ำ (LV)",
+        "สำหรับเกียร์อัตโนมัติทุกฤดูกาล แบบมีและไม่มีโหมดสปอร์ต 6 ถึง 10 สปีด",
+        "ดัชนีความหนืดสูง (VI 199) และจุดไหลเทต่ำถึง -57°C",
+        "ฟิล์มน้ำมันเสถียร ช่วยลดอาการกระตุกและแรงสั่น",
+        "เปลี่ยนเกียร์ได้นุ่มนวล และช่วยประหยัดน้ำมัน",
+        "รองรับ ZF Lifeguard 6/8/9, GM Dexron ULV และ GM Dexron LV",
+        "ไม่ใช้กับเกียร์ CVT และเกียร์คลัตช์คู่ (DCT/DCG)"
+      ],
       "price": 2900,
       "unit": "4 ลิตร",
       "sitemapTitle": "Voltronic ATF 9K ULV-LV",
@@ -409,6 +519,7 @@
     },
     {
       "id": "e59",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1005998119",
       "code": "E59",
       "category": "additives",
       "name": "Voltronic E59 Boron - Ceramic",
@@ -424,15 +535,20 @@
         "ทำให้เครื่องยนต์ทำงานได้ราบรื่น",
         "ใช้ได้กับเครื่องยนต์ยูโร6"
       ],
-      "usage": "1ขวด ใช้กับน้ำมันเครื่อง 5ลิตร สามารถเติม VOLTRONIC E59 ลงไปในช่องเติมน้ำมันเครื่องได้เลย เพื่อประสิทธิภาพสูงสุดของผลิตภัณฑ์ควรใช้กับน้ำมันเครื่องใหม่",
       "size": "น้ำหนัก: 0.3 KG ความยาว: 6 CM ความกว้าง: 6 CM ความสูง: 19 CM",
       "price": 1000,
       "sitemapTitle": "Voltronic E59 Boron - Ceramic",
       "sitemapOrder": 1,
-      "unit": "300 ml"
+      "unit": "300 ml",
+      "image": "e59.jpg",
+      "images": [
+        "e59.jpg",
+        "e59-2.jpg"
+      ]
     },
     {
       "id": "e20",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1005998128",
       "code": "E20",
       "category": "additives",
       "name": "Voltronic E20 Engine Flush",
@@ -445,15 +561,20 @@
         "ไม่มีส่วนผสมของสารทำความสะอาดที่รุนแรง ไม่ทำลายวัสดุซีล เช่น ซิลิโคน หรือ ยางสังเคราะห์ NBR SNBR AEM และ FKM",
         "มีส่วนประกอบของตัวยับยั้งการกัดกร่อนซึ่งช่วยสะเทินกรดให้เป็นกลาง"
       ],
-      "usage": "1ขวด (300ML) ต่อน้ำมันเครื่อง 5ลิตร เติมลงไปในน้ำมันเครื่องเดิม ติดเครื่องยนด์ทิ้งไว้ 20 นาทีเพื่อให้ VOLTRONIC M20ที่ผสมกับน้ำมันเครื่องเดิมได้กำจัดสิ่งสกปกคราบสะสม ให้ออกมาพร้อมกับน้ำมันเครื่องเดิม จากนั้นจึงค่อยเติมน้ำมันเครื่องใหม่ลงไป",
       "size": "น้ำหนัก: 0.3 KG ความยาว: 6 CM ความกว้าง: 6 CM ความสูง: 19 CM",
       "price": 550,
       "unit": "300 ml",
       "sitemapTitle": "Voltronic E20 Engine Flush",
-      "sitemapOrder": 2
+      "sitemapOrder": 2,
+      "image": "e20.jpg",
+      "images": [
+        "e20.jpg",
+        "e20-2.jpg"
+      ]
     },
     {
       "id": "g30",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1005998136",
       "code": "G30",
       "category": "additives",
       "name": "Voltronic G30",
@@ -467,15 +588,21 @@
         "ประหยัดเชื้อเพลิง",
         "ลดการปลดปล่อยไอเสียและสารพิษ"
       ],
-      "usage": "สามารถเติมลงไปในถังน้ำมันเชื้อเพลิงได้เลย (ควรมีน้ำมันเชื้อเพลิงในถังอย่างน้อย 10ลิตร)",
       "size": "น้ำหนัก: 0.3 KG ความยาว: 6 CM ความกว้าง: 6 CM ความสูง: 19 CM",
       "price": 750,
       "sitemapTitle": "Voltronic G30",
       "sitemapOrder": 3,
-      "unit": "300 ml"
+      "unit": "300 ml",
+      "image": "g30.jpg",
+      "images": [
+        "g30.jpg",
+        "g30-2.jpg",
+        "g30-3.jpg"
+      ]
     },
     {
       "id": "g20",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1005998154",
       "code": "G20",
       "category": "additives",
       "name": "Voltronic G20",
@@ -492,15 +619,21 @@
         "ให้เครื่องทำงานอย่างราบรื่น",
         "สารมีเถ้าต่ำตามมาตรฐานเครื่องยนต์ยูโร6"
       ],
-      "usage": "สามารถเติมลงไปในถังน้ำมันเชื้อเพลิงได้เลย (ควรมีน้ำมันเชื้อเพลิงในถังอย่างน้อย 10ลิตร)",
       "size": "น้ำหนัก: 0.3 KG ความยาว: 6 CM ความกว้าง: 6 CM ความสูง: 19 CM",
       "price": 550,
       "sitemapTitle": "Voltronic G20",
       "sitemapOrder": 4,
-      "unit": "300 ml"
+      "unit": "300 ml",
+      "image": "g20.jpg",
+      "images": [
+        "g20.jpg",
+        "g20-2.jpg",
+        "g20-3.jpg"
+      ]
     },
     {
       "id": "d12",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1005998141",
       "code": "D12",
       "category": "additives",
       "name": "สารทำความสะอาดระบบเชื้อเพลิง VOLTRONIC ® D12",
@@ -517,15 +650,21 @@
         "มีปริมาณเถ้าในระดับต่ำ สอดคล้องกับมาตรฐานยูโร 6",
         "ลดการปล่อยไอเสียและช่วยให้เครื่องยนต์ทำงานได้อย่างราบรื่น"
       ],
-      "usage": "สามารถเติมลงไปในถังน้ำมันเชื้อเพลิงได้เลย (ควรมีน้ำมันเชื้อเพลิงในถังอย่างน้อย 10ลิตร)",
       "size": "น้ำหนัก: 0.3 KG ความยาว: 8 CM ความกว้าง: 8 CM ความสูง: 18 CM",
       "price": 900,
       "unit": "300 ml",
       "sitemapTitle": "สารทำความสะอาดระบบเชื้อเพลิง VOLTRONIC ® D12",
-      "sitemapOrder": 5
+      "sitemapOrder": 5,
+      "image": "d12.jpg",
+      "images": [
+        "d12.jpg",
+        "d12-2.jpg",
+        "d12-3.jpg"
+      ]
     },
     {
       "id": "d22",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1006518598",
       "code": "D22",
       "category": "additives",
       "name": "Voltronic D22 Diesel Fuel System & DPF Cleaner",
@@ -535,16 +674,23 @@
       "sitemapTitle": "Voltronic D22 Diesel Fuel System & DPF Cleaner",
       "sitemapOrder": 6,
       "features": [
+        "สารทำความสะอาดระบบเชื้อเพลิงดีเซลและกรอง DPF",
         "ทำความสะอาดระบบเชื้อเพลิงดีเซลทั้งระบบ",
         "ทำความสะอาดและหล่อลื่นระบบหัวฉีดคอมมอนเรล (CRDI) และ Pump-Nozzle",
         "ช่วยจัดการน้ำที่ปนเปื้อนในน้ำมันดีเซล",
         "เหมาะกับดีเซล EURO 6 ที่มี DPF / SCR และเครื่องยนต์ดีเซลรุ่นเก่า",
-        "ช่วยลดมลพิษ และทำให้เครื่องยนต์เดินเรียบ",
-        "1 ขวดใช้กับน้ำมันดีเซลได้สูงสุด 60 ลิตร (ขั้นต่ำ 10 ลิตร)"
+        "ช่วยลดมลพิษ และทำให้เครื่องยนต์เดินเรียบ"
+      ],
+      "image": "d22.jpg",
+      "images": [
+        "d22.jpg",
+        "d22-2.jpg",
+        "d22-3.jpg"
       ]
     },
     {
       "id": "e70",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1008481545",
       "code": "E70",
       "category": "additives",
       "name": "Voltronic E70 Oil Stop Leak",
@@ -558,11 +704,18 @@
         "ฟื้นฟูซีลที่แข็ง สึกหรอ หรือแตกร้าว",
         "เข้ากันได้กับซีลชนิด Silicone, NBR, SNBR, AEM, ACM และ FKM",
         "ใช้ได้กับเครื่องยนต์เบนซินและดีเซล ทั้งแบบมีและไม่มีเทอร์โบ",
-        "1 ขวดใช้กับน้ำมันเครื่อง 3–5 ลิตร"
+        "พร้อมสำหรับเครื่องยนต์มาตรฐาน EURO 6",
+        "ผลลัพธ์คงอยู่ได้ไกลถึง 100,000 กิโลเมตร",
+        "ใช้ได้กับเกียร์ธรรมดาและชุดส่งกำลังที่มีการรั่วซึม"
+      ],
+      "image": "e70.jpg",
+      "images": [
+        "e70.jpg"
       ]
     },
     {
       "id": "street-0w20-1l",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1008481581",
       "code": "Street 0W-20 1L",
       "category": "street-series",
       "name": "VOLTRONIC Street Series 0W-20 (1 ลิตร)",
@@ -572,12 +725,22 @@
       "sitemapTitle": "VOLTRONIC Street Series 0W-20 (1 ลิตร)",
       "sitemapOrder": 1,
       "features": [
-        "น้ำมันเครื่องสังเคราะห์แท้ เกรด 0WW-20",
-        "ออกแบบสำหรับเครื่องยนต์เบนซิน"
+        "น้ำมันเครื่องสังเคราะห์แท้ 100% ในซีรีส์ Street Series",
+        "เกรด SAE 0W-20 ไหลตัวได้ดีตั้งแต่ตอนสตาร์ท",
+        "ออกแบบสำหรับเครื่องยนต์เบนซินที่ใช้บนท้องถนน",
+        "ช่วยหล่อลื่นและปกป้องเครื่องยนต์ในการขับขี่ประจำวัน",
+        "ขนาดบรรจุ 1 ลิตร"
+      ],
+      "image": "street-0w20-1l.jpg",
+      "images": [
+        "street-0w20-1l.jpg",
+        "street-0w20-1l-2.jpg",
+        "street-0w20-1l-3.jpg"
       ]
     },
     {
       "id": "street-0w20-4l",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1008481589",
       "code": "Street 0W-20 4L",
       "category": "street-series",
       "name": "VOLTRONIC Street Series 0W-20 (4 ลิตร)",
@@ -587,12 +750,22 @@
       "sitemapTitle": "VOLTRONIC Street Series 0W-20 (4 ลิตร)",
       "sitemapOrder": 2,
       "features": [
-        "น้ำมันเครื่องสังเคราะห์แท้ เกรด 0WW-20",
-        "ออกแบบสำหรับเครื่องยนต์เบนซิน"
+        "น้ำมันเครื่องสังเคราะห์แท้ 100% ในซีรีส์ Street Series",
+        "เกรด SAE 0W-20 ไหลตัวได้ดีตั้งแต่ตอนสตาร์ท",
+        "ออกแบบสำหรับเครื่องยนต์เบนซินที่ใช้บนท้องถนน",
+        "ช่วยหล่อลื่นและปกป้องเครื่องยนต์ในการขับขี่ประจำวัน",
+        "ขนาดบรรจุ 4 ลิตร"
+      ],
+      "image": "street-0w20-4l.jpg",
+      "images": [
+        "street-0w20-4l.jpg",
+        "street-0w20-4l-2.jpg",
+        "street-0w20-4l-3.jpg"
       ]
     },
     {
       "id": "street-5w30-1l",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1008481594",
       "code": "Street 5W-30 1L",
       "category": "street-series",
       "name": "VOLTRONIC Street Series 5W-30 (1 ลิตร)",
@@ -602,12 +775,20 @@
       "sitemapTitle": "VOLTRONIC Street Series 5W-30 (1 ลิตร)",
       "sitemapOrder": 3,
       "features": [
-        "น้ำมันเครื่องสังเคราะห์แท้ เกรด 5WW-30",
-        "ออกแบบสำหรับเครื่องยนต์เบนซิน"
+        "น้ำมันเครื่องสังเคราะห์แท้ 100% ในซีรีส์ Street Series",
+        "เกรด SAE 5W-30 สำหรับเครื่องยนต์เบนซิน",
+        "ออกแบบสำหรับการใช้งานบนท้องถนน",
+        "ช่วยหล่อลื่นและปกป้องเครื่องยนต์ในการขับขี่ประจำวัน",
+        "ขนาดบรรจุ 1 ลิตร"
+      ],
+      "image": "street-5w30-1l.jpg",
+      "images": [
+        "street-5w30-1l.jpg"
       ]
     },
     {
       "id": "street-5w30-4l",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1008481596",
       "code": "Street 5W-30 4L",
       "category": "street-series",
       "name": "VOLTRONIC Street Series 5W-30 (4 ลิตร)",
@@ -617,12 +798,22 @@
       "sitemapTitle": "VOLTRONIC Street Series 5W-30 (4 ลิตร)",
       "sitemapOrder": 4,
       "features": [
-        "น้ำมันเครื่องสังเคราะห์แท้ เกรด 5WW-30",
-        "ออกแบบสำหรับเครื่องยนต์เบนซิน"
+        "น้ำมันเครื่องสังเคราะห์แท้ 100% ในซีรีส์ Street Series",
+        "เกรด SAE 5W-30 สำหรับเครื่องยนต์เบนซิน",
+        "ออกแบบสำหรับการใช้งานบนท้องถนน",
+        "ช่วยหล่อลื่นและปกป้องเครื่องยนต์ในการขับขี่ประจำวัน",
+        "ขนาดบรรจุ 4 ลิตร"
+      ],
+      "image": "street-5w30-4l.jpg",
+      "images": [
+        "street-5w30-4l.jpg",
+        "street-5w30-4l-2.jpg",
+        "street-5w30-4l-3.jpg"
       ]
     },
     {
       "id": "street-5w40-1l",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1008481601",
       "code": "Street 5W-40 1L",
       "category": "street-series",
       "name": "VOLTRONIC Street Series 5W-40 (1 ลิตร)",
@@ -632,12 +823,21 @@
       "sitemapTitle": "VOLTRONIC Street Series 5W-40 (1 ลิตร)",
       "sitemapOrder": 5,
       "features": [
-        "น้ำมันเครื่องสังเคราะห์แท้ เกรด 5WW-40",
-        "ออกแบบสำหรับเครื่องยนต์เบนซิน"
+        "น้ำมันเครื่องสังเคราะห์แท้ 100% ในซีรีส์ Street Series",
+        "เกรด SAE 5W-40 สำหรับเครื่องยนต์เบนซิน",
+        "ออกแบบสำหรับการใช้งานบนท้องถนน",
+        "ช่วยหล่อลื่นและปกป้องเครื่องยนต์ในการขับขี่ประจำวัน",
+        "ขนาดบรรจุ 1 ลิตร"
+      ],
+      "image": "street-5w40-1l.jpg",
+      "images": [
+        "street-5w40-1l.jpg",
+        "street-5w40-1l-2.jpg"
       ]
     },
     {
       "id": "street-5w40-4l",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1008481605",
       "code": "Street 5W-40 4L",
       "category": "street-series",
       "name": "VOLTRONIC Street Series 5W-40 (4 ลิตร)",
@@ -647,12 +847,22 @@
       "sitemapTitle": "VOLTRONIC Street Series 5W-40 (4 ลิตร)",
       "sitemapOrder": 6,
       "features": [
-        "น้ำมันเครื่องสังเคราะห์แท้ เกรด 5WW-40",
-        "ออกแบบสำหรับเครื่องยนต์เบนซิน"
+        "น้ำมันเครื่องสังเคราะห์แท้ 100% ในซีรีส์ Street Series",
+        "เกรด SAE 5W-40 สำหรับเครื่องยนต์เบนซิน",
+        "ออกแบบสำหรับการใช้งานบนท้องถนน",
+        "ช่วยหล่อลื่นและปกป้องเครื่องยนต์ในการขับขี่ประจำวัน",
+        "ขนาดบรรจุ 4 ลิตร"
+      ],
+      "image": "street-5w40-4l.jpg",
+      "images": [
+        "street-5w40-4l.jpg",
+        "street-5w40-4l-2.jpg",
+        "street-5w40-4l-3.jpg"
       ]
     },
     {
       "id": "tsz-4t-blue",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1006518570",
       "code": "10W40 TSZ-4T Blue",
       "category": "motorbike",
       "name": "VOLTRONIC TSZ-4T Blue 10W40",
@@ -662,14 +872,25 @@
       "sitemapTitle": "VOLTRONIC TSZ-4T Blue 10W40",
       "sitemapOrder": 1,
       "features": [
-        "น้ำมันเครื่องสังเคราะห์แท้ สำหรับมอเตอร์ไซค์และสกูตเตอร์ 4 จังหวะ",
+        "น้ำมันเครื่องสังเคราะห์แท้ 100% สูตร ESTER 4X สำหรับมอเตอร์ไซค์และสกูตเตอร์ 4 จังหวะ",
+        "เกรด SAE 10W-40 มาตรฐาน API SN / JASO MA2",
         "เหมาะกับระบบคลัตช์เปียก ทั้งเครื่องยนต์ระบายความร้อนด้วยอากาศและน้ำ",
-        "มาตรฐาน API SN / JASO MA2",
-        "หล่อลื่นเสถียร ลดการสึกหรอ และช่วยประหยัดน้ำมัน"
+        "ดัชนีความหนืดสูง (VI 160) รักษาความหนืดได้เสถียรในช่วงอุณหภูมิกว้าง",
+        "ฟิล์มน้ำมันและแรงดันน้ำมันคงที่ แม้ใช้กำลังสูงและอุณหภูมิสูง",
+        "ลดการลื่นของคลัตช์ที่รอบสูง และช่วยให้เปลี่ยนเกียร์นุ่มนวล",
+        "ปกป้องเฟืองเกียร์ และใช้ได้กับระบบฟอกไอเสีย",
+        "วิ่งเบา ช่วยประหยัดน้ำมัน ใช้ได้ทั้งบนถนนและในสนาม"
+      ],
+      "image": "tsz-4t-blue.jpg",
+      "images": [
+        "tsz-4t-blue.jpg",
+        "tsz-4t-blue-2.jpg",
+        "tsz-4t-blue-3.jpg"
       ]
     },
     {
       "id": "xm-gran-turismo-blue",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1006518245",
       "code": "XM Gran Turismo Blue",
       "category": "motorbike",
       "name": "VOLTRONIC XM Gran Turismo Blue",
@@ -679,16 +900,24 @@
       "sitemapTitle": "VOLTRONIC XM Gran Turismo Blue",
       "sitemapOrder": 2,
       "features": [
-        "น้ำมันเครื่องสังเคราะห์แท้ 4T สำหรับงานสมรรถนะสูง",
+        "น้ำมันเครื่องสังเคราะห์แท้ 100% สูตร ESTER 4X เกรดแข่งขัน สำหรับมอเตอร์ไซค์ 4 จังหวะ",
         "มาตรฐาน API SN / JASO MA2",
-        "เทคโนโลยี ESTER 4X ช่วยรักษาฟิล์มน้ำมันและแรงดันน้ำมันที่กำลังและอุณหภูมิสูง",
-        "ลดการลื่นไถลของคลัตช์ ช่วยให้เปลี่ยนเกียร์นุ่มนวล",
-        "ช่วยปกป้องเฟืองเกียร์จากการเกิดหลุม (pitting)",
-        "เหมาะกับระบบฟอกไอเสีย (แคตาไลติกคอนเวอร์เตอร์)"
+        "ดัชนีความหนืดสูง (VI 182) คงความหนืดได้เสถียรในช่วงอุณหภูมิกว้าง",
+        "สำหรับเครื่องที่ต้องการความหนืด SAE 5W-30 ถึง 5W-40 และใช้คลัตช์เปียก",
+        "ลดการลื่นของคลัตช์ที่รอบสูง เปลี่ยนเกียร์นุ่มนวล และปกป้องเฟืองเกียร์จากการเกิดหลุม",
+        "ฟิล์มน้ำมันและแรงดันน้ำมันคงที่เมื่อใช้กำลังและอุณหภูมิสูง",
+        "วิ่งเบา ช่วยประหยัดน้ำมัน และใช้ได้กับระบบฟอกไอเสีย",
+        "ใช้ได้ทั้งสนามแข่ง ถนนทั่วไป การเร่งแซง และการท่องเที่ยว"
+      ],
+      "image": "xm-gran-turismo-blue.jpg",
+      "images": [
+        "xm-gran-turismo-blue.jpg",
+        "xm-gran-turismo-blue-2.jpg"
       ]
     },
     {
       "id": "xm-platinum",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1006518153",
       "code": "XM Platinum",
       "category": "motorbike",
       "name": "VOLTRONIC XM Platinum",
@@ -698,12 +927,23 @@
       "sitemapTitle": "VOLTRONIC XM Platinum",
       "sitemapOrder": 3,
       "features": [
-        "น้ำมันเครื่องสังเคราะห์แท้ สำหรับมอเตอร์ไซค์ 4T สมรรถนะสูงระดับแข่งขัน",
-        "มาตรฐาน API SN / JASO MA2"
+        "น้ำมันเครื่องสังเคราะห์แท้ 100% เกรดแข่งขัน สำหรับมอเตอร์ไซค์ 4 จังหวะ",
+        "ซีรีส์ XM Granturismo Platinum",
+        "มาตรฐาน API SN / JASO MA2",
+        "เกรดความหนืด SAE 5W-30 ถึง 5W-50",
+        "ดัชนีความหนืด 189",
+        "สำหรับงานสมรรถนะสูงระดับแข่งขัน",
+        "ขนาดบรรจุ 1 ลิตร"
+      ],
+      "image": "xm-platinum.jpg",
+      "images": [
+        "xm-platinum.jpg",
+        "xm-platinum-2.jpg"
       ]
     },
     {
       "id": "xm-gran-turismo-black",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1006518205",
       "code": "XM Gran Turismo Black",
       "category": "motorbike",
       "name": "VOLTRONIC XM Gran Turismo Black",
@@ -713,12 +953,23 @@
       "sitemapTitle": "VOLTRONIC XM Gran Turismo Black",
       "sitemapOrder": 4,
       "features": [
-        "น้ำมันเครื่องสังเคราะห์แท้ สำหรับมอเตอร์ไซค์ 4T สมรรถนะสูงระดับแข่งขัน",
-        "มาตรฐาน API SN / JASO MA2"
+        "น้ำมันเครื่องสังเคราะห์แท้ 100% สูตร ESTER 4X เกรดแข่งขัน สำหรับมอเตอร์ไซค์ 4 จังหวะ",
+        "มาตรฐาน API SN / JASO MA2",
+        "ดัชนีความหนืดสูง (VI 185) คงความหนืดได้เสถียรในช่วงอุณหภูมิกว้าง",
+        "สำหรับเครื่องที่ต้องการความหนืด SAE 5W-40 ถึง 20W-60 และใช้คลัตช์เปียก",
+        "เหมาะกับรถสมรรถนะสูงและบิ๊กไบค์ที่ต้องการความหนืดสูงกว่า",
+        "ลดการลื่นของคลัตช์ที่รอบสูง เปลี่ยนเกียร์นุ่มนวล และปกป้องเฟืองเกียร์",
+        "ฟิล์มน้ำมันคงที่เมื่อใช้กำลังและอุณหภูมิสูง วิ่งเบา และช่วยประหยัดน้ำมัน",
+        "ใช้ได้กับระบบฟอกไอเสีย ทั้งบนถนนและในสนาม"
+      ],
+      "image": "xm-gran-turismo-black.jpg",
+      "images": [
+        "xm-gran-turismo-black.jpg"
       ]
     },
     {
       "id": "moto-gp",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1006518664",
       "code": "Moto-GP 2.5W40",
       "category": "motorbike",
       "name": "VOLTRONIC Moto-GP",
@@ -728,23 +979,41 @@
       "sitemapTitle": "VOLTRONIC Moto-GP",
       "sitemapOrder": 5,
       "features": [
-        "น้ำมันเครื่องสังเคราะห์แท้ 4T สำหรับงานแข่งขัน (Competition)",
-        "รุ่น GranTurismo MotoGP Edition – Pure Racing Performance"
+        "น้ำมันเครื่องสังเคราะห์แท้ 100% สำหรับมอเตอร์ไซค์ 4 จังหวะ งานแข่งขัน",
+        "รุ่น Granturismo MotoGP Edition เกรด SAE 2.5W-40",
+        "มาตรฐาน API SP / JASO MA2",
+        "ดัชนีความหนืดสูงมาก (VI 210) คงความหนืดได้ในช่วงอุณหภูมิกว้าง",
+        "สำหรับคลัตช์เปียกของซูเปอร์ไบค์และเครื่องยนต์ที่จูนมาสูง",
+        "ฟิล์มน้ำมันเสถียรที่รอบสูง กำลังสูง และอุณหภูมิสูง",
+        "ปกป้องเครื่องยนต์และระบบราวลิ้น ต้านการกัดกร่อนและการเกิดออกซิเดชัน",
+        "ช่วยควบคุมคราบที่ลูกสูบ และใช้ได้กับระบบฟอกไอเสีย"
+      ],
+      "image": "moto-gp.jpg",
+      "images": [
+        "moto-gp.jpg",
+        "moto-gp-2.jpg"
       ]
     },
     {
-      "id": "ac22",
-      "code": "AC22",
+      "id": "ac22-600",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1008481562",
+      "code": "AC22 600 ml",
       "category": "others",
-      "name": "ผลิตภัณฑ์พ่นฆ่าเชื้อโรค และ แบคทีเรีย Voltronic AC22",
-      "description": "ผลิตภัณฑ์พ่นฆ่าเชื้อโรค และ แบคทีเรีย Voltronic AC22",
+      "name": "ผลิตภัณฑ์พ่นฆ่าเชื้อโรค และ แบคทีเรีย Voltronic AC22 (600 มล.)",
+      "description": "ผลิตภัณฑ์พ่นฆ่าเชื้อโรค และ แบคทีเรีย Voltronic AC22 แบบสเปรย์ขนาด 600 มล.",
       "price": 390,
-      "sitemapTitle": "ผลิตภัณฑ์พ่นฆ่าเชื้อโรค และ แบคทีเรีย Voltronic AC22",
-      "sitemapOrder": 1,
-      "unit": "150 ml",
+      "sitemapTitle": "ผลิตภัณฑ์พ่นฆ่าเชื้อโรค และ แบคทีเรีย Voltronic AC22 (600 มล.)",
+      "sitemapOrder": 2,
+      "unit": "600 ml",
       "features": [
-        "ทำความสะอาดและฆ่าเชื้อโรคในระบบแอร์",
-        "ประสิทธิภาพสูง ใช้งานแบบสเปรย์"
+        "สเปรย์ทำความสะอาดและฆ่าเชื้อบนพื้นผิว ขนาดใหญ่",
+        "ใช้พ่นทำความสะอาดพื้นผิวทั่วไป รวมถึงภายในรถยนต์",
+        "ขนาดบรรจุ 600 มล."
+      ],
+      "image": "ac22-600.jpg",
+      "images": [
+        "ac22-600.jpg",
+        "ac22-600-2.jpg"
       ]
     },
     {
@@ -764,10 +1033,16 @@
         "ทนความร้อน ป้องกันการกัดกร่อน และต้านการเกิดฟอง",
         "เข้ากันได้กับซีลยาง ยางสังเคราะห์",
         "มาตรฐาน FMVSS 116 DOT 4, ISO 4925 Class 4, SAE J1703/J1704"
+      ],
+      "image": "dot4.jpg",
+      "images": [
+        "dot4.jpg",
+        "dot4-2.jpg"
       ]
     },
     {
       "id": "super-dot4",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1006517743",
       "code": "Super DOT 4",
       "category": "brake-fluid",
       "name": "Voltronic Super Dot 4 Brake Fluid",
@@ -777,14 +1052,25 @@
       "sitemapTitle": "Voltronic Super Dot 4 Brake Fluid",
       "sitemapOrder": 2,
       "features": [
-        "น้ำมันเบรกสังเคราะห์ชนิดโพลีไกลคอล",
-        "จุดเดือดแห้ง >280°C / จุดเดือดเปียก >190°C",
-        "ทำงานร่วมกับระบบ ABS, EBD, ESC, ESP และ DSC ได้",
-        "ทนความร้อน ป้องกันการกัดกร่อน และต้านการเกิดฟอง"
+        "น้ำมันเบรกสังเคราะห์ 100% ชนิดโพลีไกลคอล",
+        "จุดเดือดแห้งสูงกว่า 280°C และจุดเดือดเปียกสูงกว่า 190°C",
+        "พัฒนาสำหรับงานหนักและงานแข่งขัน",
+        "ทำงานร่วมกับระบบ ABS, EBD, ESC, ESP และ DSC ได้เต็มประสิทธิภาพ",
+        "ทนความร้อน ต้านการเสื่อมสภาพ และป้องกันการกัดกร่อน",
+        "ต้านการเกิดไอและฟอง และทนต่อการดูดซับน้ำ",
+        "เข้ากันได้กับซีลยางและยางสังเคราะห์",
+        "ใช้ได้ทั้งหน้าร้อนและหน้าหนาว และใช้กับระบบคลัตช์ไฮดรอลิก"
+      ],
+      "image": "super-dot4.jpg",
+      "images": [
+        "super-dot4.jpg",
+        "super-dot4-2.jpg",
+        "super-dot4-3.jpg"
       ]
     },
     {
       "id": "r30",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1006517717",
       "code": "R30",
       "category": "coolant",
       "name": "Voltronic R30 Antifreeze Coolant",
@@ -800,10 +1086,16 @@
         "หล่อลื่นปั๊มน้ำและเทอร์โมสตัท",
         "ใช้กับหม้อน้ำเหล็กหล่อ พลาสติก อะลูมิเนียม และแมกนีเซียม",
         "ได้รับการรับรอง Mercedes-Benz MB 325.0"
+      ],
+      "image": "r30.jpg",
+      "images": [
+        "r30.jpg",
+        "r30-2.jpg"
       ]
     },
     {
       "id": "m60",
+      "storeUrl": "https://shop.line.me/@voltronic/product/1008481559",
       "code": "M60",
       "category": "additives",
       "name": "Voltronic M60 Universal Cleaner",
@@ -813,10 +1105,11 @@
       "sitemapTitle": "Voltronic M60 Universal Cleaner",
       "sitemapOrder": 8,
       "features": [
-        "น้ำยาล้างคราบน้ำมันและจาระบีอเนกประสงค์ ประสิทธิภาพสูง",
+        "น้ำยาทำความสะอาดอเนกประสงค์สำหรับคราบน้ำมันและจาระบี",
         "ย่อยสลายได้ทางชีวภาพและด้วยแสง",
-        "ระเหยเร็ว ไม่ทิ้งคราบ",
-        "ใช้ล้างเบรก ล้างเครื่องยนต์ และชิ้นส่วนเครื่องจักร"
+        "ระเหยเร็ว และไม่ทิ้งคราบ",
+        "ใช้ล้างเบรก ล้างเครื่องยนต์ และทำความสะอาดชิ้นส่วนเครื่องจักร",
+        "ขนาดบรรจุ 600 มล."
       ]
     }
   ]

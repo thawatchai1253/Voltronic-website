@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>จัดการข่าว | VOLTRONIC Thailand</title>
+<link rel="stylesheet" href="/css/style.css?v=100"><link rel="stylesheet" href="/css/news.css?v=4"></head>
+<body class="news-admin">
+<header class="admin-header"><img class="admin-logo" src="/img/Logo.PNG" alt="VOLTRONIC"></header>
+<main class="wrap news-shell"><h1>จัดการข่าวสาร</h1>
+<form id="login" class="news-panel"><label>รหัสผู้ดูแล<input type="text" id="token" required autocomplete="off" spellcheck="false"></label><button class="btn">เข้าสู่ระบบ</button></form>
+<p id="message" role="status"></p>
+<section id="workspace" hidden><div class="editor-tools"><button type="button" class="btn" id="new">สร้างข่าว</button><a href="/news" target="_blank" rel="noopener">เปิดหน้าข่าว ↗</a><button type="button" id="logout">ออกจากระบบ</button></div>
+<div class="editor-layout"><aside class="news-panel"><h2>รายการข่าว</h2><div id="items"></div></aside>
+<form id="editor" class="news-panel"><h2 id="editor-title">สร้างข่าว</h2>
+<label>หัวข้อ<input name="title" maxlength="140" required></label>
+<label>คำโปรย<textarea name="summary" maxlength="320" required></textarea></label>
+<label>เนื้อข่าว<textarea name="body" rows="7" maxlength="20000" required></textarea></label>
+<label>รูปปก<input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label><img id="cover" alt="ตัวอย่างรูปปก" hidden>
+<fieldset class="button-editor"><legend>ปุ่มในข่าว</legend><div id="button-rows"></div><button id="add-button" type="button">+ เพิ่มปุ่ม</button></fieldset>
+<label id="slide-until" hidden>วันสุดท้ายที่แสดงบนสไลด์ (เว้นว่างได้)<input type="date" name="ends"></label>
+<div class="editor-tools"><button type="button" id="preview">ดูตัวอย่าง</button><button value="draft">บันทึกฉบับร่าง</button><label class="inline-check publish-slide"><input type="checkbox" name="featured"> ลงในสไลด์หน้าหลัก</label><button value="published" class="btn">เผยแพร่</button></div></form></div></section>
+<dialog id="dialog"><button type="button" id="close">ปิดตัวอย่าง</button><h2></h2><p></p><img alt=""><div class="news-prose"></div><section id="preview-buttons"></section></dialog>
+</main><script type="module" src="/js/news-admin.js?v=3"></script></body></html>

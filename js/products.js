@@ -1,6 +1,12 @@
-const PRODUCTS_URL = "data/products.json";
+const PRODUCTS_URL = "data/products.json?v=14";
 const IMAGE_FOLDER = "products_img/";
 const IMAGE_TYPE = ".png";
+function productOrderLink(product, style = "btn"){
+    const message = "ขอสอบถามสินค้า " + product.name + " ขนาด " + product.unit;
+    const href = product.storeUrl || "https://line.me/R/oaMessage/%40dfm2850e/?" + encodeURIComponent(message);
+    const label = product.storeUrl ? "สั่งซื้อสินค้า" : "สอบถามสินค้านี้ทาง LINE";
+    return `<a class="${style}" href="${href.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" target="_blank" rel="noopener">${label}</a>`;
+}
 
 const ALL_DESCRIPTION = "สินค้าทั้งหมดของ Voltronic น้ำมันเครื่อง น้ำมันเกียร์ และสารเติมแต่งเพิ่มประสิทธิภาพ คุณภาพสูงจากประเทศเยอรมัน";
 
@@ -9,7 +15,7 @@ const CAN_PLACEHOLDER = `
     <svg viewBox="0 0 60 100">
         <rect x="8" y="22" width="44" height="72" rx="8" fill="#fff"/>
         <rect x="20" y="8" width="20" height="16" rx="4" fill="#d9e3f3"/>
-        <rect x="14" y="44" width="32" height="22" rx="4" fill="#0a4fd6"/>
+        <rect x="14" y="44" width="32" height="22" rx="4" fill="#1c1c1e"/>
     </svg>`;
 
 let data = null;
@@ -47,8 +53,9 @@ function createBadges(product){
     return badges;
 }
 
-function storeUrlOf(product){
-    return product.storeUrl || data.officialStoreUrl || "";
+function productImageSrc(product){
+    const file = (product.images && product.images[0]) || product.image || (product.id + IMAGE_TYPE);
+    return IMAGE_FOLDER + file;
 }
 
 function createCard(product, order, label){
@@ -70,7 +77,7 @@ function createCard(product, order, label){
             <div class="pcard-media">
                 <span class="pcard-no">${number}</span>
                 <div class="pcard-badges">${badges}</div>
-                <img src="${IMAGE_FOLDER + product.id + IMAGE_TYPE}" alt="${product.name}" loading="lazy">
+                <img src="${productImageSrc(product)}" alt="${product.name}" loading="lazy">
                 <div class="pcard-more">${detail}</div>
             </div>
             <div class="pcard-body">
@@ -196,7 +203,7 @@ function showProduct(index){
     document.getElementById("dialog-media").innerHTML =
         "<span class=\"pcard-no\">" + number + "</span>" +
         "<div class=\"pcard-badges\">" + createBadges(product) + "</div>" +
-        "<img src=\"" + IMAGE_FOLDER + product.id + IMAGE_TYPE + "\" alt=\"" + product.name + "\">";
+        "<img src=\"" + productImageSrc(product) + "\" alt=\"" + product.name + "\">";
 
     let price = "<div class=\"pdialog-price ask\">สอบถามราคา</div>";
     if(product.price){
@@ -204,10 +211,7 @@ function showProduct(index){
         price = "<div class=\"pdialog-price\">" + formatPrice(product.price) + " ฿" + unit + "</div>";
     }
 
-    const storeUrl = storeUrlOf(product);
-    const buy = storeUrl
-        ? "<a class=\"btn\" href=\"" + storeUrl + "\" target=\"_blank\" rel=\"noopener\">สั่งซื้อที่ Official Store &nearr;</a>"
-        : "<a class=\"btn\" href=\"https://lin.ee/T39cwXg\" target=\"_blank\" rel=\"noopener\">สอบถามสั่งซื้อทาง LINE</a>";
+    const buy = productOrderLink(product);
 
     document.getElementById("dialog-info").innerHTML = `
         <span class="pdialog-cat">${categoryTitle(product.category)}</span>
@@ -263,17 +267,17 @@ function moveSpotlight(event){
 function renderFeatured(){
     const grid = document.getElementById("featured-grid");
 
-    // สินค้าใหม่: ใช้ isNew ใน JSON ถ้ามี ไม่มีก็ใช้ 3 รุ่นนี้
-    const NEW_IDS = ["5w40", "0w20", "5w30"];
-    const items = data.products.filter(function(product){
-        return product.isNew || NEW_IDS.indexOf(product.id) >= 0;
-    });
+    const featuredIds = ["0w20", "5w30", "5w40"];
+    const items = featuredIds
+        .map(id => data.products.find(product => product.id === id))
+        .filter(Boolean);
 
     grid.innerHTML = items.map(function(product, order){
         return createCard(product, order, pad(order + 1));
     }).join("");
 
     watchImages(grid);
+    observeGlassSurfaces(grid.querySelectorAll(".pcard"));
 
     function openInProductsPage(card){
         window.location.href = "products.html#" + card.id;
@@ -443,10 +447,9 @@ if(!document.getElementById("product-list")){
     return;
 }
 
-const PRODUCTS_URL = "data/products.json";
+const PRODUCTS_URL = "data/products.json?v=14";
 const IMAGE_FOLDER = "products_img/";
 const IMAGE_TYPE = ".png";
-const LINE_URL = "https://lin.ee/T39cwXg";
 
 // ชื่อไฟล์รูปที่ไม่ตรงกับ id ของสินค้า (ไม่รวมนามสกุล)
 const IMAGE_NAMES = {
@@ -461,8 +464,26 @@ const IMAGE_NAMES = {
 
 // รูปสินค้า: ใช้ฟิลด์ "image" (ชื่อไฟล์เต็ม) ถ้ามี ไม่มีก็ใช้ชื่อจาก IMAGE_NAMES หรือ id + นามสกุล
 function getImageSrc(product){
+    if(Array.isArray(product.images) && product.images.length){
+        return encodeURI(IMAGE_FOLDER + product.images[0]);
+    }
     const file = product.image || ((IMAGE_NAMES[product.id] || product.id) + IMAGE_TYPE);
     return encodeURI(IMAGE_FOLDER + file);
+}
+
+// ใช้รายการรูปจริงของสินค้า ด้านหน้า ด้านหลัง และมุมเสริมถ้ามี
+// สินค้าที่ยังไม่มีรายการรูปจะคงรูปเดิม และช่องที่ 2 กับ 3 ตามชื่อไฟล์ -2 -3
+function gallerySources(product){
+    if(Array.isArray(product.images) && product.images.length){
+        return product.images.map(function(file){
+            return encodeURI(IMAGE_FOLDER + file);
+        });
+    }
+    const primary = getImageSrc(product);
+    const dot = primary.lastIndexOf(".");
+    const stem = dot === -1 ? primary : primary.slice(0, dot);
+    const ext = dot === -1 ? "" : primary.slice(dot);
+    return [primary, stem + "-2" + ext, stem + "-3" + ext];
 }
 
 // ภาพแกลลอนสำรอง แสดงเมื่อยังไม่มีไฟล์รูปของสินค้านั้น
@@ -470,7 +491,7 @@ const CAN_PLACEHOLDER = `
     <svg viewBox="0 0 60 100">
         <rect x="8" y="22" width="44" height="72" rx="8" fill="#fff"/>
         <rect x="20" y="8" width="20" height="16" rx="4" fill="#d9e3f3"/>
-        <rect x="14" y="44" width="32" height="22" rx="4" fill="#0a4fd6"/>
+        <rect x="14" y="44" width="32" height="22" rx="4" fill="#1c1c1e"/>
     </svg>`;
 
 function formatPrice(price){
@@ -479,7 +500,7 @@ function formatPrice(price){
 
 /* ---------- การ์ดสินค้า ---------- */
 
-function createCard(product, index, category){
+function createCard(product, index, category, eager){
     const classes = product.soldOut ? "pc is-soldout" : "pc";
     const num = String(index + 1).padStart(2, "0");
     const panelId = "panel-" + product.id;
@@ -506,21 +527,20 @@ function createCard(product, index, category){
 
     const imageSrc = getImageSrc(product);
 
-    // เนื้อหาในแผงการ์ด: แค่คำอธิบาย + ปุ่มเปิดหน้ารายละเอียด
     let body = "";
     if(product.description){
         body += "<p class=\"pc-desc\">" + escapeHtml(product.description) + "</p>";
     }
-    body += "<button class=\"pc-more\" type=\"button\" data-detail=\"" + escapeHtml(product.id) + "\">ดูรายละเอียดสินค้า <span aria-hidden=\"true\">&rarr;</span></button>";
+    body += priceHtml;
 
-    let buttons = "";
-    buttons += "<a class=\"btn outline\" href=\"" + LINE_URL + "\" target=\"_blank\" rel=\"noopener\">สอบถามทาง LINE</a>";
+    const buttons = "<button class=\"btn outline\" type=\"button\" data-detail=\"" + escapeHtml(product.id) + "\">ดูรายละเอียด</button>" +
+        productOrderLink(product, "btn outline");
 
     return `
                 <article class="${classes}" id="${product.id}">
                     <div class="pc-main">
                         <div class="pc-media">
-                            <img src="${imageSrc}" alt="${product.name}" loading="lazy" draggable="false">
+                            <img ${eager ? "src=\"" + imageSrc + "\" loading=\"eager\" fetchpriority=\"high\"" : "data-src=\"" + imageSrc + "\" loading=\"lazy\""} alt="${product.name}" decoding="async" draggable="false">
                             ${badges}
                             <button class="pc-toggle" type="button" aria-expanded="false" aria-controls="${panelId}" aria-label="ดูรายละเอียด ${product.name}"></button>
                         </div>
@@ -529,7 +549,6 @@ function createCard(product, index, category){
                                 <span class="pc-meta">${category.title}${product.code ? " · รหัส " + escapeHtml(product.code) : ""}</span>
                                 <div class="pc-body">${body}</div>
                                 <div class="pc-foot">
-                                    ${priceHtml}
                                     <div class="pc-cta">${buttons}</div>
                                 </div>
                             </div>
@@ -549,16 +568,91 @@ function usePlaceholder(img){
     img.remove();
 }
 
-function watchImages(container){
-    container.querySelectorAll(".pc-media img").forEach(function(img){
-        if(img.complete && img.naturalWidth === 0){
+function bindImage(img){
+    if(!img || img.dataset.bound || !img.getAttribute("src")){
+        return;
+    }
+
+    img.dataset.bound = "1";
+
+    function ready(){
+        img.classList.add("is-ready");
+    }
+
+    function fail(){
+        if(img.isConnected){
             usePlaceholder(img);
-        }else{
-            img.addEventListener("error", function(){
-                usePlaceholder(img);
-            });
         }
+    }
+
+    img.addEventListener("load", ready, { once: true });
+    img.addEventListener("error", fail, { once: true });
+
+    if(!img.complete){
+        return;
+    }
+
+    // รูปที่โหลดเสร็จก่อนติด listener จะไม่ยิง load ซ้ำ
+    // naturalWidth อาจยังเป็น 0 ระหว่างถอดรหัส จึงรอ decode แทนการใส่ไอคอนทันที
+    if(img.naturalWidth > 0){
+        ready();
+    }else if(typeof img.decode === "function"){
+        img.decode().then(ready).catch(fail);
+    }else{
+        fail();
+    }
+}
+
+function watchImages(container){
+    container.querySelectorAll(".pc-media img[src]").forEach(bindImage);
+}
+
+// รูปที่ยังไม่ถึงจอจะยังไม่ถูกดึง จนกว่าการ์ดจะเข้าใกล้
+function watchCardImages(container, signal){
+    const pending = container.querySelectorAll(".pc img[data-src]");
+
+    if(!pending.length){
+        return;
+    }
+
+    function activate(card){
+        const img = card.querySelector("img[data-src]");
+
+        if(!img || img.getAttribute("src")){
+            return;
+        }
+
+        img.src = img.dataset.src;
+        bindImage(img);
+    }
+
+    if(!("IntersectionObserver" in window)){
+        pending.forEach(function(img){
+            activate(img.closest(".pc"));
+        });
+        return;
+    }
+
+    const observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+            if(!entry.isIntersecting){
+                return;
+            }
+
+            activate(entry.target);
+            observer.unobserve(entry.target);
+        });
+    }, { rootMargin: "480px 160px" });
+
+    pending.forEach(function(img){
+        observer.observe(img.closest(".pc"));
     });
+
+    if(signal){
+        signal.addEventListener("abort", function(){
+            observer.disconnect();
+        }, { once: true });
+    }
 }
 
 /* ---------- เปิด/ปิดการ์ด ---------- */
@@ -567,13 +661,17 @@ function trackPadding(track){
     return parseFloat(getComputedStyle(track).paddingLeft) || 0;
 }
 
+function scrollBehavior(){
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
+
 function scrollToCard(card){
     const track = card.closest(".pcar-track");
 
     function go(){
         track.scrollTo({
             left: Math.max(0, card.offsetLeft - trackPadding(track)),
-            behavior: "smooth"
+            behavior: scrollBehavior()
         });
     }
 
@@ -619,6 +717,8 @@ function openCard(card){
 function setupCarousel(car, signal){
     const track = car.querySelector(".pcar-track");
     const bar = car.querySelector(".pcar-bar");
+    const prev = car.querySelector(".pcar-prev");
+    const next = car.querySelector(".pcar-next");
     const cards = Array.prototype.slice.call(track.children);
 
     // เส้น dash แสดงตำแหน่ง (เหมือนตัวอย่าง)
@@ -633,7 +733,15 @@ function setupCarousel(car, signal){
         ticking = false;
 
         const scrollable = track.scrollWidth > track.clientWidth + 2;
+        const atStart = track.scrollLeft <= 2;
+        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
         bar.hidden = !scrollable;
+        if(prev){
+            prev.hidden = !scrollable || atStart;
+        }
+        if(next){
+            next.hidden = !scrollable || atEnd;
+        }
 
         const left = track.scrollLeft + trackPadding(track);
         let index = cards.findIndex(function(card){
@@ -660,12 +768,55 @@ function setupCarousel(car, signal){
         dash.addEventListener("click", function(){
             track.scrollTo({
                 left: Math.max(0, cards[i].offsetLeft - trackPadding(track)),
-                behavior: "smooth"
+                behavior: scrollBehavior()
             });
         });
     });
 
+    function scrollToNeighbor(direction){
+        const edge = track.scrollLeft + trackPadding(track);
+        let target = null;
+
+        if(direction > 0){
+            target = cards.find(function(card){
+                return card.offsetLeft > edge + 8;
+            }) || cards[cards.length - 1];
+        }else{
+            const earlier = cards.filter(function(card){
+                return card.offsetLeft < edge - 8;
+            });
+            target = earlier.length ? earlier[earlier.length - 1] : cards[0];
+        }
+
+        track.scrollTo({
+            left: Math.max(0, target.offsetLeft - trackPadding(track)),
+            behavior: scrollBehavior()
+        });
+    }
+
+    if(prev){
+        prev.addEventListener("click", function(){
+            scrollToNeighbor(-1);
+        });
+    }
+    if(next){
+        next.addEventListener("click", function(){
+            scrollToNeighbor(1);
+        });
+    }
+
     // คลิกที่รูปการ์ด (หรือปุ่ม +/×) = เปิด/ปิดแผงรายละเอียด
+    track.addEventListener("pointerover", function(e){
+        if(e.target.closest(".pc")){
+            track.classList.add("is-hovering");
+        }
+    });
+    track.addEventListener("pointerout", function(e){
+        if(!track.contains(e.relatedTarget)){
+            track.classList.remove("is-hovering");
+        }
+    });
+
     track.addEventListener("click", function(e){
         const media = e.target.closest(".pc-media");
         if(!media){
@@ -899,7 +1050,7 @@ function renderProducts(data, active){
         const alt = index % 2 === 1 ? " class=\"alt\"" : "";
 
         const cards = items.map(function(product, i){
-            return createCard(product, i, category);
+            return createCard(product, i, category, index === 0 && i < 3);
         }).join("");
 
         return `
@@ -911,15 +1062,24 @@ function renderProducts(data, active){
             </div>
         </div>
         <div class="pcar">
+            <button class="pcar-nav pcar-prev" type="button" aria-label="สินค้าก่อนหน้า" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
             <div class="pcar-track">${cards}
             </div>
+            <button class="pcar-nav pcar-next" type="button" aria-label="สินค้าถัดไป" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
             <div class="pcar-bar"></div>
         </div>
     </section>`;
     }).join("");
 
     watchImages(list);
+    watchCardImages(list, viewAbort.signal);
     initCarousels(list, viewAbort.signal);
+    const motion = observeGlassSurfaces(list.querySelectorAll(".cat-head"));
+    if(motion) viewAbort.signal.addEventListener("abort", () => motion.disconnect(), { once: true });
 }
 
 // เลื่อนไปยังสินค้าตามลิงก์ #id หลังจากสร้างรายการเสร็จ (การ์ดสินค้าจะเปิดแผงรายละเอียดให้)
@@ -978,29 +1138,30 @@ function buildDetail(product, category){
                 return "<li>" + escapeHtml(item) + "</li>";
             }).join("") + "</ul></section>";
     }
-    if(product.usage){
-        sections += "<section class=\"pm-sec\"><h3>วิธีใช้งาน</h3><p>" + escapeHtml(product.usage) + "</p></section>";
-    }
     if(product.size){
         sections += "<section class=\"pm-sec\"><h3>ขนาดสินค้า</h3><p>" + escapeHtml(product.size) + "</p></section>";
     }
 
-    let buttons = "";
-    if(product.storeUrl){
-        buttons += "<a class=\"btn\" href=\"" + escapeHtml(product.storeUrl) + "\" target=\"_blank\" rel=\"noopener\">สั่งซื้อ</a>";
-        buttons += "<a class=\"btn outline\" href=\"" + LINE_URL + "\" target=\"_blank\" rel=\"noopener\">สอบถามทาง LINE</a>";
-    }else{
-        buttons += "<a class=\"btn\" href=\"" + LINE_URL + "\" target=\"_blank\" rel=\"noopener\">สอบถามทาง LINE</a>";
-    }
+    const buttons = productOrderLink(product);
 
-    const imageSrc = getImageSrc(product);
+    const sources = gallerySources(product);
+    const thumbs = sources.map(function(src, index){
+        const active = index === 0 ? " is-active" : "";
+        const selected = index === 0 ? "true" : "false";
+        return "<button class=\"pm-thumb" + active + "\" type=\"button\" role=\"tab\" aria-selected=\"" + selected + "\" aria-label=\"รูปที่ " + (index + 1) + "\">" +
+            "<img src=\"" + src + "\" alt=\"\" draggable=\"false\">" +
+            "</button>";
+    }).join("");
 
     return `
         <div class="pm-box${product.soldOut ? " is-soldout" : ""}" role="dialog" aria-modal="true" aria-label="${escapeHtml(product.name)}">
             <button class="pm-close" type="button" aria-label="ปิด"></button>
             <div class="pm-media">
-                <img src="${imageSrc}" alt="${escapeHtml(product.name)}" draggable="false">
-                ${badges}
+                <div class="pm-thumbs" role="tablist" aria-label="รูปสินค้า">${thumbs}</div>
+                <div class="pm-stage">
+                    <img class="pm-photo" src="${sources[0]}" alt="${escapeHtml(product.name)}" draggable="false">
+                    ${badges}
+                </div>
             </div>
             <div class="pm-info">
                 <span class="pc-meta">${escapeHtml(category.title)}${product.code ? " · รหัส " + escapeHtml(product.code) : ""}</span>
@@ -1048,9 +1209,91 @@ function openDetail(id){
     document.body.appendChild(modal);
     document.body.classList.add("pm-lock");
 
-    const img = modal.querySelector(".pm-media img");
-    img.addEventListener("error", function(){
-        usePlaceholder(img);
+    function markMissing(img){
+        const thumb = img.closest(".pm-thumb");
+        if(thumb){
+            thumb.classList.add("is-missing");
+            img.remove();
+            return;
+        }
+        const stage = img.closest(".pm-stage");
+        if(stage && !stage.querySelector(".pm-missing")){
+            img.remove();
+            stage.insertAdjacentHTML("afterbegin", "<div class=\"pm-missing\">รอรูป</div>");
+        }
+    }
+
+    function watchPhoto(img){
+        if(!img.getAttribute("src")){
+            return;
+        }
+        if(img.complete && img.naturalWidth === 0){
+            markMissing(img);
+            return;
+        }
+        if(img.dataset.watched){
+            return;
+        }
+        img.dataset.watched = "1";
+        img.addEventListener("error", function(){
+            markMissing(img);
+        });
+    }
+
+    function showStage(thumb){
+        const stage = modal.querySelector(".pm-stage");
+        modal.querySelectorAll(".pm-thumb").forEach(function(item){
+            const on = item === thumb;
+            item.classList.toggle("is-active", on);
+            item.setAttribute("aria-selected", on ? "true" : "false");
+        });
+
+        const photo = stage.querySelector(".pm-photo");
+        const blank = stage.querySelector(".pm-missing");
+        if(thumb.classList.contains("is-missing")){
+            if(photo){
+                photo.remove();
+            }
+            if(!blank){
+                stage.insertAdjacentHTML("afterbegin", "<div class=\"pm-missing\">รอรูป</div>");
+            }
+            return;
+        }
+
+        if(blank){
+            blank.remove();
+        }
+        const src = thumb.querySelector("img").getAttribute("src");
+        let next = stage.querySelector(".pm-photo");
+        if(!next){
+            stage.insertAdjacentHTML("afterbegin", "<img class=\"pm-photo\" alt=\"\" draggable=\"false\">");
+            next = stage.querySelector(".pm-photo");
+        }
+        next.alt = modal.querySelector(".pm-box").getAttribute("aria-label") || "";
+        next.src = src;
+        watchPhoto(next);
+    }
+
+    modal.querySelectorAll(".pm-thumb img, .pm-photo").forEach(watchPhoto);
+    modal.querySelector(".pm-thumbs").addEventListener("click", function(e){
+        const thumb = e.target.closest(".pm-thumb");
+        if(thumb){
+            showStage(thumb);
+        }
+    });
+    modal.querySelector(".pm-thumbs").addEventListener("keydown", function(e){
+        if(e.key !== "ArrowDown" && e.key !== "ArrowUp"){
+            return;
+        }
+        const thumbs = Array.prototype.slice.call(modal.querySelectorAll(".pm-thumb"));
+        const current = thumbs.indexOf(document.activeElement);
+        if(current < 0){
+            return;
+        }
+        e.preventDefault();
+        const next = e.key === "ArrowDown" ? Math.min(thumbs.length - 1, current + 1) : Math.max(0, current - 1);
+        thumbs[next].focus();
+        showStage(thumbs[next]);
     });
 
     modal.addEventListener("click", function(e){
